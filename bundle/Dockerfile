@@ -244,8 +244,6 @@ ARG ODH_MODELEXPRESS_GIT_URL=
 ARG ODH_MODELEXPRESS_GIT_COMMIT=
 ARG ODH_WORKBENCH_CODESERVER_MINIMAL_CPU_PY312_GIT_URL=
 ARG ODH_WORKBENCH_CODESERVER_MINIMAL_CPU_PY312_GIT_COMMIT=
-ARG ODH_LLM_D_KV_PVC_EVICTOR_GIT_URL=
-ARG ODH_LLM_D_KV_PVC_EVICTOR_GIT_COMMIT=
 ARG ODH_FEAST_MCP_GIT_URL=
 ARG ODH_FEAST_MCP_GIT_COMMIT=
 ARG ODH_TRAINER_OPERATOR_GIT_URL=
@@ -509,8 +507,6 @@ LABEL \
       odh-modelexpress.git.commit="${ODH_MODELEXPRESS_GIT_COMMIT}" \
       odh-workbench-codeserver-minimal-cpu-py312.git.url="${ODH_WORKBENCH_CODESERVER_MINIMAL_CPU_PY312_GIT_URL}" \
       odh-workbench-codeserver-minimal-cpu-py312.git.commit="${ODH_WORKBENCH_CODESERVER_MINIMAL_CPU_PY312_GIT_COMMIT}" \
-      odh-llm-d-kv-pvc-evictor.git.url="${ODH_LLM_D_KV_PVC_EVICTOR_GIT_URL}" \
-      odh-llm-d-kv-pvc-evictor.git.commit="${ODH_LLM_D_KV_PVC_EVICTOR_GIT_COMMIT}" \
       odh-feast-mcp.git.url="${ODH_FEAST_MCP_GIT_URL}" \
       odh-feast-mcp.git.commit="${ODH_FEAST_MCP_GIT_COMMIT}" \
       odh-trainer-operator.git.url="${ODH_TRAINER_OPERATOR_GIT_URL}" \
