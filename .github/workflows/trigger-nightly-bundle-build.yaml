@@ -142,6 +142,11 @@ jobs:
           fi
 
           #Invoke Bundle processor to patch the catalog
+          push_pipeline_operation=disable
+          if [[ "$BRANCH" == rhoai-3.6 ]]; then
+            push_pipeline_operation=enable
+          fi
+
           python3 utils/utils/processors/bundle-processor.py \
             -op bundle-patch \
             -b ${BUILD_CONFIG_PATH} \
@@ -157,7 +162,7 @@ jobs:
             -ohv ${OPENSHIFT_HELM_VALUES_YAML_PATH} \
             -ohpp ${OPENSHIFT_HELM_PUSH_PIPELINE_PATH} \
             -y ${BUNDLE_PUSH_PIPELINE_PATH} \
-            -x disable \
+            -x "$push_pipeline_operation" \
             -t nightly \
             ${METADATA_CONFIG_FLAG}
 
