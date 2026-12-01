@@ -2,6 +2,8 @@ patch:
   olm.package:
     name: rhods-operator
     defaultChannel: stable-3.x
+  # RHAI-18976: DO NOT CHANGE THE 3.5.3 MINIMUM FOR ANY 3.6.x SKIP RANGE.
+  # OLM upgrades from earlier releases can silently prune DataScienceCluster status fields.
   olm.channels:
     - name: stable-3.x
       package: rhods-operator
@@ -9,14 +11,14 @@ patch:
       entries:
         - name: rhods-operator.3.6.0
           replaces: rhods-operator.3.5.4
-          skipRange: '>=3.5.0 <3.6.0'
+          skipRange: '>=3.5.3 <3.6.0'
     - name: stable-3.6
       package: rhods-operator
       schema: olm.channel
       entries:
         - name: rhods-operator.3.6.0
           replaces: rhods-operator.3.5.4
-          skipRange: '>=3.5.0 <3.6.0'
+          skipRange: '>=3.5.3 <3.6.0'
 
   olm.bundle:
     - quay.io/rhoai/odh-operator-bundle@sha256:553f7f69d08a7bd0e119f2fc66163fab725cd30a0e4e97ad69e2847268dfd442
