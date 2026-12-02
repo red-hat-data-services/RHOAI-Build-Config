@@ -230,7 +230,8 @@ jobs:
 
             while IFS= read -r value; do
                 OPENSHIFT_VERSION=$value
-                NUMERIC_OCP_VERSION=${OPENSHIFT_VERSION/v4./4}
+                IFS=. read -r OCP_MAJOR OCP_MINOR <<< "${OPENSHIFT_VERSION#v}"
+                NUMERIC_OCP_VERSION=$((OCP_MAJOR * 100 + OCP_MINOR))
                 echo "OPENSHIFT_VERSION=$OPENSHIFT_VERSION"
                 OUTPUT_CATALOG_PATH=${BRANCH}/catalog/${OPENSHIFT_VERSION}/rhods-operator/catalog.yaml
                 PCC_CATALOG_YAML_PATH=main/pcc/catalog-${OPENSHIFT_VERSION}.yaml
@@ -320,7 +321,8 @@ jobs:
             CSV_META_MIN_OCP_VERSION=417
             while IFS= read -r OCP_VERSION; do
               echo "OCP version: ${OCP_VERSION}"
-              NUMERIC_OCP_VERSION=${OCP_VERSION/v4./4}
+              IFS=. read -r OCP_MAJOR OCP_MINOR <<< "${OCP_VERSION#v}"
+              NUMERIC_OCP_VERSION=$((OCP_MAJOR * 100 + OCP_MINOR))
               OUTPUT_CATALOG_PATH=${BRANCH}-new/catalog/${OCP_VERSION}/rhods-operator/catalog.yaml
               mkdir -p "$(dirname "${OUTPUT_CATALOG_PATH}")"
               INPUT_CATALOG=main/pcc/catalog-${OCP_VERSION}.yaml
