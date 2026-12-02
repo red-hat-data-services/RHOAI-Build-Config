@@ -73,6 +73,15 @@ spec:
   taskRunTemplate:
     serviceAccountName: build-pipeline-rhoai-fbc-fragment-v3-6
   taskRunSpecs:
+    - pipelineTaskName: fbc-fips-prepare-oci-ta
+      stepSpecs:
+      - name: split-into-buckets
+        computeResources:
+          requests:
+            cpu: 350m
+            memory: 1Gi
+          limits:
+            memory: 1Gi
     - pipelineTaskName: fbc-fips-check-matrix-based-oci-ta
       timeout: 4h
       computeResources:
