@@ -189,7 +189,9 @@ jobs:
           do
               #Declare FBC processing variables
               OPENSHIFT_VERSION=$value
-              NUMERIC_OCP_VERSION=${OPENSHIFT_VERSION/v4./4}
+              # Encode both parts so v5.0 (500) also meets the 4.17 (417) threshold.
+              IFS=. read -r OCP_MAJOR OCP_MINOR <<< "${OPENSHIFT_VERSION#v}"
+              NUMERIC_OCP_VERSION=$((OCP_MAJOR * 100 + OCP_MINOR))
               echo "OPENSHIFT_VERSION=$OPENSHIFT_VERSION"
               OUTPUT_CATALOG_PATH=${BRANCH}/catalog/${OPENSHIFT_VERSION}/rhods-operator/catalog.yaml
               
