@@ -227,7 +227,8 @@ jobs:
           while IFS= read -r OCP_VERSION;
           do
               CATALOG_YAML_PATH=${CATALOG_DIR}/catalog-${OCP_VERSION}.yaml
-              NUMERIC_OCP_VERSION=${OCP_VERSION/v4./4}
+              IFS=. read -r OCP_MAJOR OCP_MINOR <<< "${OCP_VERSION#v}"
+              NUMERIC_OCP_VERSION=$((OCP_MAJOR * 100 + OCP_MINOR))
               CSV_META_FLAG=
               if [[ $NUMERIC_OCP_VERSION -ge $CSV_META_MIN_OCP_VERSION ]]
               then
@@ -299,7 +300,6 @@ jobs:
           do
               OPENSHIFT_VERSION=$value
               echo "OPENSHIFT_VERSION=$OPENSHIFT_VERSION"
-              NUMERIC_OCP_VERSION=${OPENSHIFT_VERSION/v4./4}
           
               CATALOG_YAML_PATH=main/pcc/catalog-${OPENSHIFT_VERSION}.yaml
           
