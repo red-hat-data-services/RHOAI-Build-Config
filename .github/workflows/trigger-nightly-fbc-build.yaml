@@ -154,6 +154,7 @@ jobs:
           RELEASE_BRANCH: ${{ steps.get_branch.outputs.release_branch }}
           EG_MODE: ${{ inputs.eg-mode }}
           PYTHONPATH: utils/utils/processors
+          RHOAI_GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           set -euo pipefail
 
@@ -213,10 +214,46 @@ jobs:
               fi
               INSPECT=$(skopeo inspect --no-tags "docker://${IMAGE}")
             else
-              # Nightly catalogs use the release-nightly tag.
-              INSPECT=$(skopeo inspect --no-tags "docker://quay.io/rhoai/odh-operator-bundle:${REL}-nightly")
-              DIGEST=$(jq -er '.Digest | select(type == "string" and startswith("sha256:"))' <<< "$INSPECT")
-              IMAGE="quay.io/rhoai/odh-operator-bundle@${DIGEST}"
+              # The nightly bundle nudge records an exact digest in
+              # schedule/catalog-github-trigger.txt. Use that image when its
+              # git commit already contains the catalog pin, and move the pin
+              # forward. A trigger that is behind or diverged keeps the
+              # release-nightly tag so it cannot roll the catalog back.
+              PINNED_IMAGE=$(yq e -r '.patch."olm.bundle"[0]' "${REL}/catalog/catalog-patch.yaml")
+              TRIGGER_IMAGE=""
+              if [[ -f "${REL}/schedule/catalog-github-trigger.txt" ]]; then
+                TRIGGER_IMAGE=$(awk 'NF { gsub(/[[:space:]]/, ""); print; exit }' "${REL}/schedule/catalog-github-trigger.txt")
+              fi
+              USE_TRIGGER=false
+              if [[ "$TRIGGER_IMAGE" =~ ^quay\.io/rhoai/odh-operator-bundle@sha256:[0-9a-f]{64}$ && "$PINNED_IMAGE" == *"@sha256:"* && "$TRIGGER_IMAGE" != "$PINNED_IMAGE" ]]; then
+                TRIGGER_INSPECT=$(skopeo inspect --no-tags --override-arch amd64 --override-os linux "docker://${TRIGGER_IMAGE}")
+                PIN_INSPECT=$(skopeo inspect --no-tags --override-arch amd64 --override-os linux "docker://${PINNED_IMAGE}")
+                TRIGGER_COMMIT=$(jq -er '.Labels["git.commit"] | select(type == "string" and length > 0)' <<< "$TRIGGER_INSPECT")
+                PIN_COMMIT=$(jq -er '.Labels["git.commit"] | select(type == "string" and length > 0)' <<< "$PIN_INSPECT")
+                COMPARE=$(curl -fsSL \
+                  -H "Authorization: Bearer ${RHOAI_GITHUB_TOKEN}" \
+                  -H "Accept: application/vnd.github+json" \
+                  "https://api.github.com/repos/${GITHUB_REPOSITORY}/compare/${PIN_COMMIT}...${TRIGGER_COMMIT}")
+                STATUS=$(jq -er '.status' <<< "$COMPARE")
+                BEHIND=$(jq -er '.behind_by' <<< "$COMPARE")
+                if [[ "$STATUS" == "identical" || ( "$STATUS" == "ahead" && "$BEHIND" == "0" ) ]]; then
+                  echo "Advancing catalog pin for ${REL} from ${PINNED_IMAGE} (${PIN_COMMIT}) to ${TRIGGER_IMAGE} (${TRIGGER_COMMIT})"
+                  USE_TRIGGER=true
+                  INSPECT="$TRIGGER_INSPECT"
+                  IMAGE="$TRIGGER_IMAGE"
+                  if [[ "$REL" == "$BRANCH" ]]; then
+                    TRIGGER_IMAGE="$TRIGGER_IMAGE" yq e -i '.patch."olm.bundle"[0] = strenv(TRIGGER_IMAGE)' "${REL}/catalog/catalog-patch.yaml"
+                  fi
+                else
+                  echo "Nightly bundle ${TRIGGER_IMAGE} (${TRIGGER_COMMIT}) does not contain pin ${PINNED_IMAGE} (${PIN_COMMIT}) for ${REL} (status=${STATUS}, behind_by=${BEHIND}). Using the ${REL}-nightly tag."
+                fi
+              fi
+              if [[ "$USE_TRIGGER" != true ]]; then
+                # Nightly catalogs use the release-nightly tag.
+                INSPECT=$(skopeo inspect --no-tags "docker://quay.io/rhoai/odh-operator-bundle:${REL}-nightly")
+                DIGEST=$(jq -er '.Digest | select(type == "string" and startswith("sha256:"))' <<< "$INSPECT")
+                IMAGE="quay.io/rhoai/odh-operator-bundle@${DIGEST}"
+              fi
             fi
             GIT_URL=$(jq -er '.Labels["git.url"] | select(type == "string" and length > 0)' <<< "$INSPECT")
             GIT_COMMIT=$(jq -er '.Labels["git.commit"] | select(type == "string" and length > 0)' <<< "$INSPECT")
