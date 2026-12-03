@@ -110,6 +110,7 @@ jobs:
           RHOAI_QUAY_RO_USERNAME: ${{ secrets.RHOAI_QUAY_RO_USERNAME }}
           RHOAI_QUAY_RO_TOKEN: ${{ secrets.RHOAI_QUAY_RO_TOKEN }}
           RHOAI_QUAY_API_TOKEN: ${{ secrets.RHOAI_QUAY_API_TOKEN }}
+          RHOAI_GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           publish_script=$(mktemp)
           trap 'rm -f "$publish_script"' EXIT

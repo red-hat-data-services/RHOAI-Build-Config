@@ -1,10 +1,81 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-push_pipeline_operation=enable
-if [[ $1 == nightly ]]; then
-    push_pipeline_operation=disable
-fi
+# Nightly bundle builds record their image in schedule/catalog-github-trigger.txt.
+# Both FBC publishers render the bundle pinned in catalog/catalog-patch.yaml.
+# Advance that shared pin only when the triggered bundle commit already contains
+# the pinned commit. A nightly bundle that is behind or diverged must not replace
+# the pin: that is what rolled component images back on 27 November 2026.
+bundle_git_commit() {
+    local image=$1
+    skopeo inspect --no-tags --override-arch amd64 --override-os linux "docker://${image#docker://}" \
+        | jq -r '.Labels["git.commit"] // empty'
+}
+
+github_compare() {
+    local base=$1
+    local head=$2
+    local token=${RHOAI_GITHUB_TOKEN:-${GITHUB_TOKEN:-}}
+    if [[ -z "$token" || -z "${GITHUB_REPOSITORY:-}" ]]; then
+        echo "error: RHOAI_GITHUB_TOKEN and GITHUB_REPOSITORY are required to compare bundle commits" >&2
+        return 1
+    fi
+    curl -fsSL \
+        -H "Authorization: Bearer ${token}" \
+        -H "Accept: application/vnd.github+json" \
+        "https://api.github.com/repos/${GITHUB_REPOSITORY}/compare/${base}...${head}"
+}
+
+pin_action_for_compare() {
+    local status=$1
+    local behind_by=$2
+    if [[ "$status" == "identical" || ( "$status" == "ahead" && "$behind_by" == "0" ) ]]; then
+        echo adopt
+    else
+        echo keep
+    fi
+}
+
+advance_catalog_pin_to_nightly_bundle() {
+    local trigger_file="${BRANCH}/schedule/catalog-github-trigger.txt"
+    local patch_file="${BRANCH}/catalog/catalog-patch.yaml"
+    local trigger_image pinned_image trigger_commit pinned_commit compare_json status behind_by action
+
+    if [[ ! -f "$trigger_file" ]]; then
+        echo "error: missing nightly bundle trigger ${trigger_file}" >&2
+        return 1
+    fi
+    trigger_image=$(awk 'NF { gsub(/[[:space:]]/, ""); print; exit }' "$trigger_file")
+    pinned_image=$(yq -e '.patch["olm.bundle"][0]' "$patch_file")
+    if [[ ! "$trigger_image" =~ ^quay\.io/rhoai/odh-operator-bundle@sha256:[0-9a-f]{64}$ ]]; then
+        echo "error: nightly bundle trigger is not a pinned bundle digest: ${trigger_image}" >&2
+        return 1
+    fi
+    if [[ "$trigger_image" == "$pinned_image" ]]; then
+        echo "Catalog pin already matches the nightly bundle trigger"
+        return 0
+    fi
+
+    trigger_commit=$(bundle_git_commit "$trigger_image")
+    pinned_commit=$(bundle_git_commit "$pinned_image")
+    if [[ -z "$trigger_commit" || -z "$pinned_commit" ]]; then
+        echo "error: bundle image is missing a git.commit label (trigger=${trigger_commit:-<empty>}, pin=${pinned_commit:-<empty>})" >&2
+        return 1
+    fi
+    compare_json=$(github_compare "$pinned_commit" "$trigger_commit")
+    status=$(jq -er '.status' <<< "$compare_json")
+    behind_by=$(jq -er '.behind_by' <<< "$compare_json")
+    action=$(pin_action_for_compare "$status" "$behind_by")
+    if [[ "$action" == "adopt" ]]; then
+        echo "Advancing catalog pin from ${pinned_image} (${pinned_commit}) to ${trigger_image} (${trigger_commit})"
+        TRIGGER_IMAGE="$trigger_image" yq e -i '.patch["olm.bundle"][0] = strenv(TRIGGER_IMAGE)' "$patch_file"
+        return 0
+    fi
+    echo "Keeping catalog pin ${pinned_image} (${pinned_commit})."
+    echo "Nightly bundle ${trigger_image} (${trigger_commit}) does not contain that commit (status=${status}, behind_by=${behind_by})."
+}
+
+publish_mode=
 
 generate_catalogs() {
     #Declare basic variables
@@ -33,6 +104,11 @@ generate_catalogs() {
 
     # Both workflows publish to the same branch. Render the bundle pinned in
     # its catalog patch and derive the build metadata from that same image.
+    # Nightly runs first move that pin forward to the triggered bundle when
+    # the triggered commit already contains the pinned commit.
+    if [[ "$publish_mode" == "nightly" ]]; then
+        advance_catalog_pin_to_nightly_bundle
+    fi
     CATALOG_BUILD_ARGS_FILE_PATH=${BRANCH}/catalog/catalog_build_args.map
     BUNDLE_IMAGE=$(yq -e '.patch["olm.bundle"][0]' "$PATCH_YAML_PATH")
     echo "BUNDLE_IMAGE = $BUNDLE_IMAGE"
@@ -116,34 +192,47 @@ validate_catalogs() {
       --global-config-path ${GLOBAL_CONFIG_PATH}
 }
 
-git -C "$BRANCH" config user.name "Openshift-AI DevOps"
-git -C "$BRANCH" config user.email "openshift-ai-devops@redhat.com"
-
-for attempt in 1 2 3; do
-    generate_catalogs
-    validate_catalogs
-
-    if [[ $1 == nightly ]]; then
-        # PaC starts the scheduled PipelineRun from the validated catalog commit.
-        date +'%d-%m-%Y %H:%M:%S:%3N' > "$BRANCH/schedule/catalog-tekton-trigger.txt"
-    fi
-    git -C "$BRANCH" add -A
-    if git -C "$BRANCH" diff --staged --quiet; then
-        exit 0
-    fi
-    git -C "$BRANCH" commit -m "Updating the catalog.yaml with latest images and patches"
-    if push_output=$(LC_ALL=C git -C "$BRANCH" push --porcelain origin "HEAD:refs/heads/$BRANCH" 2>&1); then
-        printf '%s\n' "$push_output"
-        exit 0
-    fi
-    printf '%s\n' "$push_output" >&2
-    if [[ $attempt == 3 ]] || ! grep -Eq '^!.*\[rejected\] \((fetch first|non-fast-forward)\)$' <<< "$push_output"; then
-        exit 1
+main() {
+    publish_mode=${1:-}
+    push_pipeline_operation=enable
+    if [[ "$publish_mode" == "nightly" ]]; then
+        push_pipeline_operation=disable
     fi
 
-    echo "Release branch advanced during attempt $attempt. Regenerating from its latest tip."
-    git -C "$BRANCH" fetch --depth=1 origin "refs/heads/$BRANCH"
-    git -C "$BRANCH" reset --hard FETCH_HEAD
-    git -C "$PREVIOUS_BRANCH" restore -- .
-    git -C utils restore -- .
-done
+    git -C "$BRANCH" config user.name "Openshift-AI DevOps"
+    git -C "$BRANCH" config user.email "openshift-ai-devops@redhat.com"
+
+    local attempt push_output
+    for attempt in 1 2 3; do
+        generate_catalogs
+        validate_catalogs
+
+        if [[ "$publish_mode" == "nightly" ]]; then
+            # PaC starts the scheduled PipelineRun from the validated catalog commit.
+            date +'%d-%m-%Y %H:%M:%S:%3N' > "$BRANCH/schedule/catalog-tekton-trigger.txt"
+        fi
+        git -C "$BRANCH" add -A
+        if git -C "$BRANCH" diff --staged --quiet; then
+            exit 0
+        fi
+        git -C "$BRANCH" commit -m "Updating the catalog.yaml with latest images and patches"
+        if push_output=$(LC_ALL=C git -C "$BRANCH" push --porcelain origin "HEAD:refs/heads/$BRANCH" 2>&1); then
+            printf '%s\n' "$push_output"
+            exit 0
+        fi
+        printf '%s\n' "$push_output" >&2
+        if [[ $attempt == 3 ]] || ! grep -Eq '^!.*\[rejected\] \((fetch first|non-fast-forward)\)$' <<< "$push_output"; then
+            exit 1
+        fi
+
+        echo "Release branch advanced during attempt $attempt. Regenerating from its latest tip."
+        git -C "$BRANCH" fetch --depth=1 origin "refs/heads/$BRANCH"
+        git -C "$BRANCH" reset --hard FETCH_HEAD
+        git -C "$PREVIOUS_BRANCH" restore -- .
+        git -C utils restore -- .
+    done
+}
+
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+    main "$@"
+fi
