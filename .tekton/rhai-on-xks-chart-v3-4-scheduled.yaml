@@ -7,11 +7,9 @@ metadata:
     build.appstudio.redhat.com/target_branch: '{{target_branch}}'
     pipelinesascode.tekton.dev/cancel-in-progress: "false"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
-    pipelinesascode.tekton.dev/on-cel-expression: |
-      konflux_cluster == "stone-prod-p02"
-      && event == "push"
-      && target_branch == "rhoai-3.4"
-      && "schedule/helm-chart-tekton-trigger.txt".pathChanged()
+    # EOL: RHOAI 3.4 - builds disabled 2026-12-01. Restore the original
+    # on-cel-expression below to re-enable.
+    pipelinesascode.tekton.dev/on-cel-expression: "false"
   labels:
     appstudio.openshift.io/application: rhoai-v3-4
     appstudio.openshift.io/component: rhai-on-xks-chart-v3-4

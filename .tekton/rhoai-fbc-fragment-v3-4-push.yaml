@@ -9,12 +9,9 @@ metadata:
     pipelinesascode.tekton.dev/max-keep-runs: "3"
     # Trigger on catalog/ changes (or this tekton file)
     # No trigger if catalog/catalog-patch.yaml is the only change
-    pipelinesascode.tekton.dev/on-cel-expression: |
-      konflux_cluster == "stone-prod-p02"
-      && event == "push"
-      && target_branch == "rhoai-3.4"
-      && ( "catalog/**".pathChanged() || ".tekton/rhoai-fbc-fragment-v3-4-push.yaml".pathChanged() )
-      && files.all.exists(p, !p.matches('^catalog/catalog-patch\\.yaml$'))
+    # EOL: RHOAI 3.4 - builds disabled 2026-12-01. Restore the original
+    # on-cel-expression below to re-enable.
+    pipelinesascode.tekton.dev/on-cel-expression: "false"
   labels:
     appstudio.openshift.io/application: rhoai-v3-4
     appstudio.openshift.io/component: rhoai-fbc-fragment-v3-4
