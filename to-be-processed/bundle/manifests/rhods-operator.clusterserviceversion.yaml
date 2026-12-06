@@ -40,6 +40,9 @@ metadata:
                 }
               },
               "data": {
+                "dataConnectHub": {
+                  "managementState": "Removed"
+                },
                 "featureStore": {
                   "managementState": "Managed"
                 }
@@ -116,7 +119,7 @@ metadata:
     categories: AI/Machine Learning, Big Data
     certified: "False"
     containerImage: REPLACE_IMAGE:v0.0.0-placeholder
-    createdAt: "2026-12-06T00:50:58Z"
+    createdAt: "2026-12-06T02:28:24Z"
     description: Operator for deployment and management of Red Hat OpenShift AI
     features.operators.openshift.io/cnf: "false"
     features.operators.openshift.io/cni: "false"
@@ -193,6 +196,9 @@ metadata:
               "instancesNamespace": "rhoai-model-registries"
             },
             "data": {
+              "dataConnectHub": {
+                "managementState": "Removed"
+              },
               "featureStore": {
                 "managementState": "Managed"
               }
@@ -219,7 +225,7 @@ metadata:
     operators.openshift.io/infrastructure-features: '["disconnected"]'
     operators.operatorframework.io/builder: operator-sdk-v1.39.2
     operators.operatorframework.io/internal-objects: '["kueues.components.platform.opendatahub.io",
-      "platforms.config.opendatahub.io"]'
+      "platforms.config.opendatahub.io", "platformmodules.config.opendatahub.io"]'
     operators.operatorframework.io/project_layout: go.kubebuilder.io/v4
     repository: https://github.com/red-hat-data-services/rhods-operator
     support: Red Hat OpenShift AI
@@ -274,6 +280,11 @@ spec:
       kind: Kueue
       name: kueues.components.platform.opendatahub.io
       version: v1alpha1
+    - description: PlatformModule tracks a module operator deployment lifecycle.
+      displayName: Platform Module
+      kind: PlatformModule
+      name: platformmodules.config.opendatahub.io
+      version: v1alpha2
     - description: Platform is the Schema for the platforms API.
       displayName: Platform
       kind: Platform
@@ -675,6 +686,7 @@ spec:
         - apiGroups:
           - config.opendatahub.io
           resources:
+          - platformmodules
           - platforms
           verbs:
           - create
@@ -687,12 +699,14 @@ spec:
         - apiGroups:
           - config.opendatahub.io
           resources:
+          - platformmodules/finalizers
           - platforms/finalizers
           verbs:
           - update
         - apiGroups:
           - config.opendatahub.io
           resources:
+          - platformmodules/status
           - platforms/status
           verbs:
           - get
