@@ -22,6 +22,15 @@ spec:
   timeouts:
     pipeline: 10h
     tasks: 8h
+  taskRunSpecs:
+    - pipelineTaskName: fbc-fips-prepare-oci-ta
+      stepSpecs:
+        - name: split-into-buckets
+          computeResources:
+            limits:
+              memory: 1Gi
+            requests:
+              memory: 1Gi
   params:
   - name: git-url
     value: '{{source_url}}'
