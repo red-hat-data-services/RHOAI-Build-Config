@@ -62,6 +62,16 @@ spec:
       value: pipelines/fbc-fragment-build.yaml
   taskRunTemplate:
     serviceAccountName: build-pipeline-rhoai-fbc-fragment-ocp-421
+  taskRunSpecs:
+    - pipelineTaskName: fbc-fips-prepare-oci-ta
+      stepSpecs:
+      - name: split-into-buckets
+        computeResources:
+          requests:
+            cpu: 350m
+            memory: 1Gi
+          limits:
+            memory: 1Gi
   workspaces:
   - name: git-auth
     secret:
