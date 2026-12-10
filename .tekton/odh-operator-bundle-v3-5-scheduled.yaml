@@ -9,7 +9,7 @@ metadata:
     pipelinesascode.tekton.dev/max-keep-runs: "3"
     pipelinesascode.tekton.dev/on-cel-expression: |
       event == "push"
-      && target_branch == "rhoai-3.5.5"
+      && target_branch == "rhoai-3.5.6"
       && "schedule/bundle-tekton-trigger.txt".pathChanged()
   labels:
     appstudio.openshift.io/application: rhoai-v3-5
@@ -30,7 +30,7 @@ spec:
   - name: output-image
     value: quay.io/rhoai/odh-operator-bundle:rhoai-3.5
   - name: rhoai-version
-    value: "3.5.5"
+    value: "3.5.6"
   - name: dockerfile
     value: bundle/Dockerfile
   - name: path-context

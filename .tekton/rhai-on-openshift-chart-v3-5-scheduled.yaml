@@ -10,7 +10,7 @@ metadata:
     pipelinesascode.tekton.dev/on-cel-expression: |
       konflux_cluster == "stone-prod-p02"
       && event == "push"
-      && target_branch == "rhoai-3.5.5"
+      && target_branch == "rhoai-3.5.6"
       && "schedule/helm-chart-tekton-trigger.txt".pathChanged()
   labels:
     appstudio.openshift.io/application: rhoai-v3-5
@@ -31,7 +31,7 @@ spec:
   - name: output-image
     value: quay.io/rhoai/rhai-on-openshift-chart:rhoai-3.5
   - name: rhoai-version
-    value: "3.5.5"
+    value: "3.5.6"
   - name: path-context
     value: "helm/rhai-on-openshift-chart"
   - name: hermetic
