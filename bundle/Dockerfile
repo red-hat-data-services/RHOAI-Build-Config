@@ -1,7 +1,7 @@
 FROM scratch
 
-ARG ODH_RHEL9_OPERATOR_GIT_URL=
-ARG ODH_RHEL9_OPERATOR_GIT_COMMIT=
+ARG ODH_RHEL10_OPERATOR_GIT_URL=
+ARG ODH_RHEL10_OPERATOR_GIT_COMMIT=
 ARG ODH_DASHBOARD_GIT_URL=
 ARG ODH_DASHBOARD_GIT_COMMIT=
 ARG ODH_DATA_SCIENCE_PIPELINES_ARGO_ARGOEXEC_GIT_URL=
@@ -267,8 +267,8 @@ LABEL operators.operatorframework.io.test.mediatype.v1=scorecard+v1
 LABEL operators.operatorframework.io.test.config.v1=tests/scorecard/
 
 LABEL \
-      odh-rhel9-operator.git.url="${ODH_RHEL9_OPERATOR_GIT_URL}" \
-      odh-rhel9-operator.git.commit="${ODH_RHEL9_OPERATOR_GIT_COMMIT}" \
+      odh-rhel10-operator.git.url="${ODH_RHEL10_OPERATOR_GIT_URL}" \
+      odh-rhel10-operator.git.commit="${ODH_RHEL10_OPERATOR_GIT_COMMIT}" \
       odh-dashboard.git.url="${ODH_DASHBOARD_GIT_URL}" \
       odh-dashboard.git.commit="${ODH_DASHBOARD_GIT_COMMIT}" \
       odh-data-science-pipelines-argo-argoexec.git.url="${ODH_DATA_SCIENCE_PIPELINES_ARGO_ARGOEXEC_GIT_URL}" \
@@ -349,8 +349,8 @@ LABEL \
       odh-notebook-controller.git.commit="${ODH_NOTEBOOK_CONTROLLER_GIT_COMMIT}" \
       odh-openvino-model-server.git.url="${ODH_OPENVINO_MODEL_SERVER_GIT_URL}" \
       odh-openvino-model-server.git.commit="${ODH_OPENVINO_MODEL_SERVER_GIT_COMMIT}" \
-      odh-operator.git.url="${ODH_RHEL9_OPERATOR_GIT_URL}" \
-      odh-operator.git.commit="${ODH_RHEL9_OPERATOR_GIT_COMMIT}" \
+      odh-operator.git.url="${ODH_RHEL10_OPERATOR_GIT_URL}" \
+      odh-operator.git.commit="${ODH_RHEL10_OPERATOR_GIT_COMMIT}" \
       odh-pipeline-runtime-datascience-cpu-py312.git.url="${ODH_PIPELINE_RUNTIME_DATASCIENCE_CPU_PY312_GIT_URL}" \
       odh-pipeline-runtime-datascience-cpu-py312.git.commit="${ODH_PIPELINE_RUNTIME_DATASCIENCE_CPU_PY312_GIT_COMMIT}" \
       odh-pipeline-runtime-minimal-cpu-py312.git.url="${ODH_PIPELINE_RUNTIME_MINIMAL_CPU_PY312_GIT_URL}" \
