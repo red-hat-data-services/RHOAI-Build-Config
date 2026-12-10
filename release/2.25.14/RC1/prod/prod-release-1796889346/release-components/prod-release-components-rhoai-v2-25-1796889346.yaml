@@ -1,0 +1,1832 @@
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Release
+metadata:
+  name: "rhoai-v2-25-prod-1796889346"
+  namespace: rhoai-tenant
+  labels:
+    konflux-release-data/rbc-release-commit: "b29ef5c61bc360c97ce26f3112737130bce9adb7"
+    konflux-release-data/artifact-type: components
+    konflux-release-data/environment: prod
+    appstudio.openshift.io/application: "rhoai-v2-25"
+spec:
+  gracePeriodDays: 30
+  releasePlan: "rhoai-onprem-v2-25-components-prod"
+  snapshot: rhoai-v2-25-1796808787
+  data:
+    version: "2.25.14"
+    releaseNotes:
+      cves:
+        - key: 'CVE-2026-112900' # https://redhat.atlassian.net/browse/RHAI-21396
+          component: 'odh-vllm-cpu-v2-25'
+        - key: 'CVE-2026-112900' # https://redhat.atlassian.net/browse/RHAI-21328
+          component: 'odh-caikit-tgis-serving-v2-25'
+        - key: 'CVE-2026-112900' # https://redhat.atlassian.net/browse/RHAI-21327
+          component: 'odh-openvino-model-server-v2-25'
+        - key: 'CVE-2026-111943' # https://redhat.atlassian.net/browse/RHAI-16818
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-111943' # https://redhat.atlassian.net/browse/RHAI-16680
+          component: 'odh-operator-v2-25'
+        - key: 'CVE-2026-111943' # https://redhat.atlassian.net/browse/RHAI-16671
+          component: 'odh-model-registry-operator-v2-25'
+        - key: 'CVE-2026-111943' # https://redhat.atlassian.net/browse/RHAI-16669
+          component: 'odh-model-registry-v2-25'
+        - key: 'CVE-2026-111943' # https://redhat.atlassian.net/browse/RHAI-16668
+          component: 'odh-ml-pipelines-scheduledworkflow-v2-v2-25'
+        - key: 'CVE-2026-111943' # https://redhat.atlassian.net/browse/RHAI-16667
+          component: 'odh-ml-pipelines-persistenceagent-v2-v2-25'
+        - key: 'CVE-2026-111943' # https://redhat.atlassian.net/browse/RHAI-16661
+          component: 'odh-ml-pipelines-api-server-v2-v2-25'
+        - key: 'CVE-2026-111943' # https://redhat.atlassian.net/browse/RHAI-16659
+          component: 'odh-ml-pipelines-launcher-v2-25'
+        - key: 'CVE-2026-111943' # https://redhat.atlassian.net/browse/RHAI-16657
+          component: 'odh-ml-pipelines-driver-v2-25'
+        - key: 'CVE-2026-111943' # https://redhat.atlassian.net/browse/RHAI-16655
+          component: 'odh-data-science-pipelines-argo-workflowcontroller-v2-25'
+        - key: 'CVE-2026-111943' # https://redhat.atlassian.net/browse/RHAI-16654
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-111943' # https://redhat.atlassian.net/browse/RHAI-16652
+          component: 'odh-data-science-pipelines-operator-controller-v2-25'
+        - key: 'CVE-2026-111943' # https://redhat.atlassian.net/browse/RHAI-16651
+          component: 'odh-feast-operator-v2-25'
+        - key: 'CVE-2026-71556' # https://redhat.atlassian.net/browse/RHAI-128183
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-11824' # https://redhat.atlassian.net/browse/RHAI-122897
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-11824' # https://redhat.atlassian.net/browse/RHAI-122887
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-11822' # https://redhat.atlassian.net/browse/RHAI-122703
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-11822' # https://redhat.atlassian.net/browse/RHAI-122676
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2025-53643' # https://redhat.atlassian.net/browse/RHAI-120457
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-69243' # https://redhat.atlassian.net/browse/RHAI-119639
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-69244' # https://redhat.atlassian.net/browse/RHAI-119470
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-59885' # https://redhat.atlassian.net/browse/RHAI-117833
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-59886' # https://redhat.atlassian.net/browse/RHAI-116803
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-59884' # https://redhat.atlassian.net/browse/RHAI-116418
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-44740' # https://redhat.atlassian.net/browse/RHAI-113928
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-46597' # https://redhat.atlassian.net/browse/RHAI-113043
+          component: 'odh-data-science-pipelines-argo-workflowcontroller-v2-25'
+        - key: 'CVE-2026-46597' # https://redhat.atlassian.net/browse/RHAI-113042
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-42296' # https://redhat.atlassian.net/browse/RHAI-112363
+          component: 'odh-data-science-pipelines-argo-workflowcontroller-v2-25'
+        - key: 'CVE-2026-42306' # https://redhat.atlassian.net/browse/RHAI-111111
+          component: 'odh-data-science-pipelines-argo-workflowcontroller-v2-25'
+        - key: 'CVE-2026-42306' # https://redhat.atlassian.net/browse/RHAI-111110
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-34993' # https://redhat.atlassian.net/browse/RHAI-108819
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-23490' # https://redhat.atlassian.net/browse/RHAI-103447
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-34986' # https://redhat.atlassian.net/browse/RHAI-101515
+          component: 'odh-data-science-pipelines-argo-workflowcontroller-v2-25'
+        - key: 'CVE-2026-34986' # https://redhat.atlassian.net/browse/RHAI-101514
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-32286' # https://redhat.atlassian.net/browse/RHAI-100753
+          component: 'odh-data-science-pipelines-argo-workflowcontroller-v2-25'
+        - key: 'CVE-2026-32286' # https://redhat.atlassian.net/browse/RHAI-100752
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-33186' # https://redhat.atlassian.net/browse/RHAI-100361
+          component: 'odh-data-science-pipelines-argo-workflowcontroller-v2-25'
+        - key: 'CVE-2026-33186' # https://redhat.atlassian.net/browse/RHAI-100360
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+
+        - key: 'CVE-2026-30922' # https://redhat.atlassian.net/browse/RHAI-99634
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-60624' # https://redhat.atlassian.net/browse/RHAI-60194
+          component: 'odh-trustyai-service-v2-25'
+        - key: 'CVE-2026-60586' # https://redhat.atlassian.net/browse/RHAI-60191
+          component: 'odh-trustyai-service-v2-25'
+        - key: 'CVE-2026-60623' # https://redhat.atlassian.net/browse/RHAI-60188
+          component: 'odh-trustyai-service-v2-25'
+        - key: 'CVE-2026-61082' # https://redhat.atlassian.net/browse/RHAI-60184
+          component: 'odh-trustyai-service-v2-25'
+        - key: 'CVE-2026-119586' # https://redhat.atlassian.net/browse/RHAI-59986
+          component: 'odh-notebook-controller-v2-25'
+        - key: 'CVE-2026-119586' # https://redhat.atlassian.net/browse/RHAI-59984
+          component: 'odh-kf-notebook-controller-v2-25'
+        - key: 'CVE-2026-111181' # https://redhat.atlassian.net/browse/RHAI-59436
+          component: 'odh-workbench-codeserver-datascience-cpu-py312-v2-25'
+        - key: 'CVE-2026-115586' # https://redhat.atlassian.net/browse/RHAI-59061
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-115586' # https://redhat.atlassian.net/browse/RHAI-58958
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-124501' # https://redhat.atlassian.net/browse/RHAI-58763
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-130686' # https://redhat.atlassian.net/browse/RHAI-58675
+          component: 'odh-vllm-rocm-v2-25'
+        - key: 'CVE-2026-130686' # https://redhat.atlassian.net/browse/RHAI-58673
+          component: 'odh-vllm-cuda-v2-25'
+        - key: 'CVE-2026-130685' # https://redhat.atlassian.net/browse/RHAI-58664
+          component: 'odh-vllm-rocm-v2-25'
+        - key: 'CVE-2026-130685' # https://redhat.atlassian.net/browse/RHAI-58662
+          component: 'odh-vllm-cuda-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-57860
+          component: 'odh-data-science-pipelines-argo-workflowcontroller-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-57859
+          component: 'odh-codeflare-operator-v2-25'
+        - key: 'CVE-2026-94440' # https://redhat.atlassian.net/browse/RHAI-57664
+          component: 'odh-training-operator-v2-25'
+        - key: 'CVE-2026-94440' # https://redhat.atlassian.net/browse/RHAI-57659
+          component: 'odh-model-registry-operator-v2-25'
+        - key: 'CVE-2026-78660' # https://redhat.atlassian.net/browse/RHAI-51164
+          component: 'odh-training-operator-v2-25'
+        - key: 'CVE-2026-78660' # https://redhat.atlassian.net/browse/RHAI-51162
+          component: 'odh-modelmesh-serving-controller-v2-25'
+        - key: 'CVE-2026-78660' # https://redhat.atlassian.net/browse/RHAI-51161
+          component: 'odh-modelmesh-runtime-adapter-v2-25'
+        - key: 'CVE-2026-78660' # https://redhat.atlassian.net/browse/RHAI-51160
+          component: 'odh-model-registry-v2-25'
+        - key: 'CVE-2026-78660' # https://redhat.atlassian.net/browse/RHAI-51159
+          component: 'odh-model-registry-operator-v2-25'
+        - key: 'CVE-2026-78660' # https://redhat.atlassian.net/browse/RHAI-51158
+          component: 'odh-model-controller-v2-25'
+        - key: 'CVE-2026-78660' # https://redhat.atlassian.net/browse/RHAI-51156
+          component: 'odh-mm-rest-proxy-v2-25'
+        - key: 'CVE-2026-78660' # https://redhat.atlassian.net/browse/RHAI-51155
+          component: 'odh-ml-pipelines-scheduledworkflow-v2-v2-25'
+        - key: 'CVE-2026-78660' # https://redhat.atlassian.net/browse/RHAI-51154
+          component: 'odh-ml-pipelines-persistenceagent-v2-v2-25'
+        - key: 'CVE-2026-78660' # https://redhat.atlassian.net/browse/RHAI-51152
+          component: 'odh-ml-pipelines-driver-v2-25'
+
+        - key: 'CVE-2026-78660' # https://redhat.atlassian.net/browse/RHAI-51146
+          component: 'odh-kuberay-operator-controller-v2-25'
+        - key: 'CVE-2026-78660' # https://redhat.atlassian.net/browse/RHAI-51144
+          component: 'odh-feast-operator-v2-25'
+        - key: 'CVE-2026-78660' # https://redhat.atlassian.net/browse/RHAI-51143
+          component: 'odh-data-science-pipelines-operator-controller-v2-25'
+        - key: 'CVE-2026-78660' # https://redhat.atlassian.net/browse/RHAI-51140
+          component: 'odh-codeflare-operator-v2-25'
+        - key: 'CVE-2026-90559' # https://redhat.atlassian.net/browse/RHAI-50475
+          component: 'odh-trustyai-service-v2-25'
+        - key: 'CVE-2026-128134' # https://redhat.atlassian.net/browse/RHAI-49462
+          component: 'odh-ta-lmes-job-v2-25'
+
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-48819
+          component: 'odh-openvino-model-server-v2-25'
+        - key: 'CVE-2026-69247' # https://redhat.atlassian.net/browse/RHAI-48691
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-69247' # https://redhat.atlassian.net/browse/RHAI-48686
+          component: 'odh-kserve-storage-initializer-v2-25'
+        - key: 'CVE-2026-33814' # https://redhat.atlassian.net/browse/RHAI-45204
+          component: 'odh-mm-rest-proxy-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-23505
+          component: 'odh-operator-v2-25'
+        - key: 'CVE-2026-102266' # https://redhat.atlassian.net/browse/RHAI-23274
+          component: 'odh-kserve-storage-initializer-v2-25'
+        - key: 'CVE-2026-84439' # https://redhat.atlassian.net/browse/RHAI-23026
+          component: 'odh-modelmesh-v2-25'
+        - key: 'CVE-2026-25087' # https://redhat.atlassian.net/browse/RHAI-22975
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-25087' # https://redhat.atlassian.net/browse/RHAI-22956
+          component: 'odh-openvino-model-server-v2-25'
+        - key: 'CVE-2026-25087' # https://redhat.atlassian.net/browse/RHAI-22953
+          component: 'odh-caikit-tgis-serving-v2-25'
+        - key: 'CVE-2026-13149' # https://redhat.atlassian.net/browse/RHAI-22892
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-123817' # https://redhat.atlassian.net/browse/RHAI-22769
+          component: 'odh-vllm-rocm-v2-25'
+        - key: 'CVE-2026-123817' # https://redhat.atlassian.net/browse/RHAI-22763
+          component: 'odh-ta-lmes-job-v2-25'
+        - key: 'CVE-2026-123817' # https://redhat.atlassian.net/browse/RHAI-22762
+          component: 'odh-model-registry-job-async-upload-v2-25'
+        - key: 'CVE-2026-123817' # https://redhat.atlassian.net/browse/RHAI-22760
+          component: 'odh-kserve-storage-initializer-v2-25'
+        - key: 'CVE-2026-123817' # https://redhat.atlassian.net/browse/RHAI-22741
+          component: 'odh-vllm-cuda-v2-25'
+        - key: 'CVE-2026-123817' # https://redhat.atlassian.net/browse/RHAI-22731
+          component: 'odh-openvino-model-server-v2-25'
+        - key: 'CVE-2026-123817' # https://redhat.atlassian.net/browse/RHAI-22722
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-123817' # https://redhat.atlassian.net/browse/RHAI-22716
+          component: 'odh-caikit-tgis-serving-v2-25'
+        - key: 'CVE-2026-42508' # https://redhat.atlassian.net/browse/RHAI-21578
+          component: 'odh-model-registry-job-async-upload-v2-25'
+        - key: 'CVE-2026-115290' # https://redhat.atlassian.net/browse/RHAI-21325
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-21178
+          component: 'odh-modelmesh-serving-controller-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-21160
+          component: 'odh-ml-pipelines-scheduledworkflow-v2-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-21159
+          component: 'odh-ml-pipelines-persistenceagent-v2-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-21158
+          component: 'odh-ml-pipelines-launcher-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-21157
+          component: 'odh-ml-pipelines-driver-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-21156
+          component: 'odh-ml-pipelines-api-server-v2-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-21155
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-21147
+          component: 'odh-operator-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-21146
+          component: 'odh-feast-operator-v2-25'
+        - key: 'CVE-2026-78660' # https://redhat.atlassian.net/browse/RHAI-21130
+          component: 'odh-operator-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-21007
+          component: 'odh-modelmesh-serving-controller-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-21001
+          component: 'odh-trustyai-service-operator-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20999
+          component: 'odh-model-registry-operator-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20998
+          component: 'odh-model-controller-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20997
+          component: 'odh-operator-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20996
+          component: 'odh-modelmesh-runtime-adapter-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20995
+          component: 'odh-model-registry-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20993
+          component: 'odh-ml-pipelines-launcher-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20992
+          component: 'odh-mm-rest-proxy-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20991
+          component: 'odh-ml-pipelines-persistenceagent-v2-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20990
+          component: 'odh-ml-pipelines-driver-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20989
+          component: 'odh-ml-pipelines-api-server-v2-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20988
+          component: 'odh-ml-pipelines-scheduledworkflow-v2-v2-25'
+
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20986
+          component: 'odh-kuberay-operator-controller-v2-25'
+
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20981
+          component: 'odh-feast-operator-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20980
+          component: 'odh-data-science-pipelines-operator-controller-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20979
+          component: 'odh-data-science-pipelines-argo-workflowcontroller-v2-25'
+        - key: 'CVE-2026-78659' # https://redhat.atlassian.net/browse/RHAI-20977
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-20951
+          component: 'odh-model-registry-operator-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-20931
+          component: 'odh-data-science-pipelines-operator-controller-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-20930
+          component: 'odh-kserve-controller-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-20929
+          component: 'odh-trustyai-service-operator-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-20910
+          component: 'odh-model-controller-v2-25'
+        - key: 'CVE-2026-84304' # https://redhat.atlassian.net/browse/RHAI-20890
+          component: 'odh-model-registry-operator-v2-25'
+        - key: 'CVE-2026-116585' # https://redhat.atlassian.net/browse/RHAI-20868
+          component: 'odh-model-controller-v2-25'
+        - key: 'CVE-2026-116586' # https://redhat.atlassian.net/browse/RHAI-20865
+          component: 'odh-model-controller-v2-25'
+        - key: 'CVE-2026-78661' # https://redhat.atlassian.net/browse/RHAI-20858
+          component: 'odh-kuberay-operator-controller-v2-25'
+        - key: 'CVE-2026-116585' # https://redhat.atlassian.net/browse/RHAI-20851
+          component: 'odh-kserve-controller-v2-25'
+        - key: 'CVE-2026-56851' # https://redhat.atlassian.net/browse/RHAI-20842
+          component: 'odh-kuberay-operator-controller-v2-25'
+        - key: 'CVE-2026-116586' # https://redhat.atlassian.net/browse/RHAI-20836
+          component: 'odh-kserve-controller-v2-25'
+        - key: 'CVE-2026-46600' # https://redhat.atlassian.net/browse/RHAI-20833
+          component: 'odh-kuberay-operator-controller-v2-25'
+        - key: 'CVE-2026-116587' # https://redhat.atlassian.net/browse/RHAI-20815
+          component: 'odh-trustyai-service-operator-v2-25'
+        - key: 'CVE-2026-39883' # https://redhat.atlassian.net/browse/RHAI-20814
+          component: 'odh-kuberay-operator-controller-v2-25'
+        - key: 'CVE-2026-116587' # https://redhat.atlassian.net/browse/RHAI-20806
+          component: 'odh-kserve-controller-v2-25'
+        - key: 'CVE-2026-116587' # https://redhat.atlassian.net/browse/RHAI-20805
+          component: 'odh-model-controller-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20548
+          component: 'odh-ta-lmes-driver-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20546
+          component: 'odh-operator-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20540
+          component: 'odh-modelmesh-serving-controller-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20538
+          component: 'odh-modelmesh-runtime-adapter-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20537
+          component: 'odh-model-registry-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20535
+          component: 'odh-model-registry-operator-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20534
+          component: 'odh-trustyai-service-operator-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20532
+          component: 'odh-model-registry-job-async-upload-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20531
+          component: 'odh-ta-lmes-driver-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20530
+          component: 'odh-model-controller-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20528
+          component: 'odh-mm-rest-proxy-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20526
+          component: 'odh-ml-pipelines-scheduledworkflow-v2-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20525
+          component: 'odh-modelmesh-serving-controller-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20523
+          component: 'odh-modelmesh-runtime-adapter-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20522
+          component: 'odh-ml-pipelines-persistenceagent-v2-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20521
+          component: 'odh-model-registry-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20520
+          component: 'odh-ml-pipelines-launcher-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20519
+          component: 'odh-model-registry-operator-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20518
+          component: 'odh-ml-pipelines-driver-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20517
+          component: 'odh-model-controller-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20516
+          component: 'odh-ml-pipelines-api-server-v2-v2-25'
+
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20513
+          component: 'odh-mm-rest-proxy-v2-25'
+
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20511
+          component: 'odh-ml-pipelines-scheduledworkflow-v2-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20509
+          component: 'odh-ml-pipelines-persistenceagent-v2-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20507
+          component: 'odh-ml-pipelines-launcher-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20506
+          component: 'odh-kuberay-operator-controller-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20505
+          component: 'odh-kserve-router-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20504
+          component: 'odh-ml-pipelines-driver-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20503
+          component: 'odh-kserve-controller-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20502
+          component: 'odh-kserve-agent-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20501
+          component: 'odh-ml-pipelines-api-server-v2-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20497
+          component: 'odh-feast-operator-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20495
+          component: 'odh-data-science-pipelines-operator-controller-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20494
+          component: 'odh-kueue-controller-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20493
+          component: 'odh-data-science-pipelines-argo-workflowcontroller-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20492
+          component: 'odh-kuberay-operator-controller-v2-25'
+        - key: 'CVE-2026-78669' # https://redhat.atlassian.net/browse/RHAI-20491
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20490
+          component: 'odh-kserve-router-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20488
+          component: 'odh-kserve-controller-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20487
+          component: 'odh-kserve-agent-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20485
+          component: 'odh-feast-operator-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20484
+          component: 'odh-data-science-pipelines-operator-controller-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20483
+          component: 'odh-data-science-pipelines-argo-workflowcontroller-v2-25'
+        - key: 'CVE-2026-78667' # https://redhat.atlassian.net/browse/RHAI-20482
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20354
+          component: 'odh-operator-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20352
+          component: 'odh-modelmesh-serving-controller-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20351
+          component: 'odh-model-registry-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20350
+          component: 'odh-modelmesh-runtime-adapter-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20349
+          component: 'odh-model-registry-operator-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20348
+          component: 'odh-model-controller-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20346
+          component: 'odh-mm-rest-proxy-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20345
+          component: 'odh-ml-pipelines-scheduledworkflow-v2-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20344
+          component: 'odh-ml-pipelines-persistenceagent-v2-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20343
+          component: 'odh-ml-pipelines-driver-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20342
+          component: 'odh-ml-pipelines-launcher-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20341
+          component: 'odh-ml-pipelines-api-server-v2-v2-25'
+
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20336
+          component: 'odh-kueue-controller-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20335
+          component: 'odh-kuberay-operator-controller-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20333
+          component: 'odh-feast-operator-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20331
+          component: 'odh-data-science-pipelines-argo-workflowcontroller-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20330
+          component: 'odh-data-science-pipelines-operator-controller-v2-25'
+        - key: 'CVE-2026-97031' # https://redhat.atlassian.net/browse/RHAI-20329
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-100252' # https://redhat.atlassian.net/browse/RHAI-19898
+          component: 'odh-modelmesh-v2-25'
+        - key: 'CVE-2026-115448' # https://redhat.atlassian.net/browse/RHAI-19885
+          component: 'odh-modelmesh-v2-25'
+        - key: 'CVE-2026-21226' # https://redhat.atlassian.net/browse/RHAI-19848
+          component: 'odh-kserve-storage-initializer-v2-25'
+        - key: 'CVE-2026-119191' # https://redhat.atlassian.net/browse/RHAI-19784
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-121437' # https://redhat.atlassian.net/browse/RHAI-19577
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-96639' # https://redhat.atlassian.net/browse/RHAI-19333
+          component: 'odh-vllm-rocm-v2-25'
+        - key: 'CVE-2026-96639' # https://redhat.atlassian.net/browse/RHAI-19331
+          component: 'odh-vllm-cuda-v2-25'
+        - key: 'CVE-2026-96639' # https://redhat.atlassian.net/browse/RHAI-19325
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112902' # https://redhat.atlassian.net/browse/RHAI-19295
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112902' # https://redhat.atlassian.net/browse/RHAI-19235
+          component: 'odh-vllm-rocm-v2-25'
+        - key: 'CVE-2026-112902' # https://redhat.atlassian.net/browse/RHAI-19233
+          component: 'odh-vllm-cuda-v2-25'
+        - key: 'CVE-2026-118761' # https://redhat.atlassian.net/browse/RHAI-18931
+          component: 'odh-ml-pipelines-api-server-v2-v2-25'
+        - key: 'CVE-2026-118759' # https://redhat.atlassian.net/browse/RHAI-18916
+          component: 'odh-ml-pipelines-api-server-v2-v2-25'
+        - key: 'CVE-2026-116591' # https://redhat.atlassian.net/browse/RHAI-18780
+          component: 'odh-training-operator-v2-25'
+        - key: 'CVE-2026-116591' # https://redhat.atlassian.net/browse/RHAI-18775
+          component: 'odh-data-science-pipelines-argo-workflowcontroller-v2-25'
+        - key: 'CVE-2026-119197' # https://redhat.atlassian.net/browse/RHAI-18684
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-119197' # https://redhat.atlassian.net/browse/RHAI-18662
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-119197' # https://redhat.atlassian.net/browse/RHAI-18661
+          component: 'odh-kserve-storage-initializer-v2-25'
+        - key: 'CVE-2026-144304' # https://redhat.atlassian.net/browse/RHAI-18466
+          component: 'odh-model-registry-job-async-upload-v2-25'
+        - key: 'CVE-2026-144304' # https://redhat.atlassian.net/browse/RHAI-18464
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-144304' # https://redhat.atlassian.net/browse/RHAI-18463
+          component: 'odh-modelmesh-runtime-adapter-v2-25'
+        - key: 'CVE-2026-144304' # https://redhat.atlassian.net/browse/RHAI-18460
+          component: 'odh-kserve-storage-initializer-v2-25'
+        - key: 'CVE-2026-144304' # https://redhat.atlassian.net/browse/RHAI-18455
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-119195' # https://redhat.atlassian.net/browse/RHAI-18187
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-119188' # https://redhat.atlassian.net/browse/RHAI-18149
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-119194' # https://redhat.atlassian.net/browse/RHAI-18111
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-119187' # https://redhat.atlassian.net/browse/RHAI-18108
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-119195' # https://redhat.atlassian.net/browse/RHAI-18070
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-119190' # https://redhat.atlassian.net/browse/RHAI-18068
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-119194' # https://redhat.atlassian.net/browse/RHAI-18048
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-119196' # https://redhat.atlassian.net/browse/RHAI-18039
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-118782' # https://redhat.atlassian.net/browse/RHAI-18034
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-119196' # https://redhat.atlassian.net/browse/RHAI-18019
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-118664' # https://redhat.atlassian.net/browse/RHAI-17977
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112398' # https://redhat.atlassian.net/browse/RHAI-17966
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-118779' # https://redhat.atlassian.net/browse/RHAI-17933
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112403' # https://redhat.atlassian.net/browse/RHAI-17923
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112403' # https://redhat.atlassian.net/browse/RHAI-17862
+          component: 'odh-vllm-rocm-v2-25'
+        - key: 'CVE-2026-112398' # https://redhat.atlassian.net/browse/RHAI-17808
+          component: 'odh-vllm-rocm-v2-25'
+        - key: 'CVE-2026-112398' # https://redhat.atlassian.net/browse/RHAI-17806
+          component: 'odh-vllm-cuda-v2-25'
+        - key: 'CVE-2026-119025' # https://redhat.atlassian.net/browse/RHAI-17531
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-119025' # https://redhat.atlassian.net/browse/RHAI-17528
+          component: 'odh-workbench-codeserver-datascience-cpu-py312-v2-25'
+        - key: 'CVE-2026-118669' # https://redhat.atlassian.net/browse/RHAI-17300
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-118669' # https://redhat.atlassian.net/browse/RHAI-17234
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17148
+          component: 'odh-operator-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17145
+          component: 'odh-notebook-controller-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17144
+          component: 'odh-must-gather-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17137
+          component: 'odh-model-registry-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17136
+          component: 'odh-model-registry-operator-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17135
+          component: 'odh-model-registry-job-async-upload-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17134
+          component: 'odh-model-metadata-collection-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17132
+          component: 'odh-mod-arch-model-registry-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17130
+          component: 'odh-mlmd-grpc-server-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17129
+          component: 'odh-ml-pipelines-scheduledworkflow-v2-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17123
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17122
+          component: 'odh-ml-pipelines-persistenceagent-v2-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17121
+          component: 'odh-ml-pipelines-launcher-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17120
+          component: 'odh-ml-pipelines-api-server-v2-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17119
+          component: 'odh-ml-pipelines-driver-v2-25'
+
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17107
+          component: 'odh-kf-notebook-controller-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17103
+          component: 'odh-feast-operator-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17101
+          component: 'odh-data-science-pipelines-operator-controller-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17100
+          component: 'odh-data-science-pipelines-argo-workflowcontroller-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17099
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-114406' # https://redhat.atlassian.net/browse/RHAI-17098
+          component: 'odh-dashboard-v2-25'
+        - key: 'CVE-2026-112393' # https://redhat.atlassian.net/browse/RHAI-16602
+          component: 'odh-vllm-rocm-v2-25'
+        - key: 'CVE-2026-112393' # https://redhat.atlassian.net/browse/RHAI-16601
+          component: 'odh-vllm-cuda-v2-25'
+        - key: 'CVE-2026-112393' # https://redhat.atlassian.net/browse/RHAI-16567
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-115353' # https://redhat.atlassian.net/browse/RHAI-16503
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-115907' # https://redhat.atlassian.net/browse/RHAI-15629
+          component: 'odh-model-registry-job-async-upload-v2-25'
+        - key: 'CVE-2026-115909' # https://redhat.atlassian.net/browse/RHAI-15624
+          component: 'odh-model-registry-job-async-upload-v2-25'
+        - key: 'CVE-2026-115908' # https://redhat.atlassian.net/browse/RHAI-15618
+          component: 'odh-model-registry-job-async-upload-v2-25'
+        - key: 'CVE-2026-115895' # https://redhat.atlassian.net/browse/RHAI-15289
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-115586' # https://redhat.atlassian.net/browse/RHAI-15271
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-115352' # https://redhat.atlassian.net/browse/RHAI-15068
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-115349' # https://redhat.atlassian.net/browse/RHAI-15031
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-115348' # https://redhat.atlassian.net/browse/RHAI-14994
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-114613' # https://redhat.atlassian.net/browse/RHAI-14964
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112892' # https://redhat.atlassian.net/browse/RHAI-14782
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-115355' # https://redhat.atlassian.net/browse/RHAI-14740
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-115347' # https://redhat.atlassian.net/browse/RHAI-14672
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-96643' # https://redhat.atlassian.net/browse/RHAI-14346
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-96640' # https://redhat.atlassian.net/browse/RHAI-14279
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-96778' # https://redhat.atlassian.net/browse/RHAI-14112
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-114140' # https://redhat.atlassian.net/browse/RHAI-14072
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-114145' # https://redhat.atlassian.net/browse/RHAI-14033
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-96644' # https://redhat.atlassian.net/browse/RHAI-13947
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-114135' # https://redhat.atlassian.net/browse/RHAI-13912
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-114112' # https://redhat.atlassian.net/browse/RHAI-13862
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-114113' # https://redhat.atlassian.net/browse/RHAI-13794
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-103007' # https://redhat.atlassian.net/browse/RHAI-13692
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-113776' # https://redhat.atlassian.net/browse/RHAI-13611
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-113726' # https://redhat.atlassian.net/browse/RHAI-13565
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-113732' # https://redhat.atlassian.net/browse/RHAI-13552
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-113723' # https://redhat.atlassian.net/browse/RHAI-13513
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-111758' # https://redhat.atlassian.net/browse/RHAI-13503
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-113718' # https://redhat.atlassian.net/browse/RHAI-13477
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-113725' # https://redhat.atlassian.net/browse/RHAI-13405
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-113722' # https://redhat.atlassian.net/browse/RHAI-13321
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-68498' # https://redhat.atlassian.net/browse/RHAI-13279
+          component: 'odh-trustyai-service-v2-25'
+        - key: 'CVE-2026-112406' # https://redhat.atlassian.net/browse/RHAI-13247
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112940' # https://redhat.atlassian.net/browse/RHAI-13104
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112940' # https://redhat.atlassian.net/browse/RHAI-13034
+          component: 'odh-model-registry-job-async-upload-v2-25'
+        - key: 'CVE-2026-110858' # https://redhat.atlassian.net/browse/RHAI-12948
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-33818' # https://redhat.atlassian.net/browse/RHAI-12831
+          component: 'odh-ml-pipelines-persistenceagent-v2-v2-25'
+        - key: 'CVE-2026-33818' # https://redhat.atlassian.net/browse/RHAI-12830
+          component: 'odh-ml-pipelines-scheduledworkflow-v2-v2-25'
+        - key: 'CVE-2026-33818' # https://redhat.atlassian.net/browse/RHAI-12827
+          component: 'odh-ml-pipelines-launcher-v2-25'
+        - key: 'CVE-2026-33818' # https://redhat.atlassian.net/browse/RHAI-12826
+          component: 'odh-ml-pipelines-driver-v2-25'
+        - key: 'CVE-2026-33818' # https://redhat.atlassian.net/browse/RHAI-12825
+          component: 'odh-data-science-pipelines-argo-workflowcontroller-v2-25'
+        - key: 'CVE-2026-33818' # https://redhat.atlassian.net/browse/RHAI-12824
+          component: 'odh-ml-pipelines-api-server-v2-v2-25'
+        - key: 'CVE-2026-33818' # https://redhat.atlassian.net/browse/RHAI-12823
+          component: 'odh-data-science-pipelines-operator-controller-v2-25'
+        - key: 'CVE-2026-33818' # https://redhat.atlassian.net/browse/RHAI-12822
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-112404' # https://redhat.atlassian.net/browse/RHAI-12654
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112896' # https://redhat.atlassian.net/browse/RHAI-12553
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112897' # https://redhat.atlassian.net/browse/RHAI-12449
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112893' # https://redhat.atlassian.net/browse/RHAI-12355
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112402' # https://redhat.atlassian.net/browse/RHAI-12213
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112895' # https://redhat.atlassian.net/browse/RHAI-12113
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112894' # https://redhat.atlassian.net/browse/RHAI-12018
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112400' # https://redhat.atlassian.net/browse/RHAI-11890
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112397' # https://redhat.atlassian.net/browse/RHAI-11808
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112392' # https://redhat.atlassian.net/browse/RHAI-11646
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112399' # https://redhat.atlassian.net/browse/RHAI-11600
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112405' # https://redhat.atlassian.net/browse/RHAI-11499
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112390' # https://redhat.atlassian.net/browse/RHAI-11405
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-112391' # https://redhat.atlassian.net/browse/RHAI-11304
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-111066' # https://redhat.atlassian.net/browse/RHAI-11187
+          component: 'odh-model-registry-job-async-upload-v2-25'
+        - key: 'CVE-2026-111066' # https://redhat.atlassian.net/browse/RHAI-11147
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-111066' # https://redhat.atlassian.net/browse/RHAI-11114
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-111064' # https://redhat.atlassian.net/browse/RHAI-11054
+          component: 'odh-model-registry-job-async-upload-v2-25'
+        - key: 'CVE-2026-111064' # https://redhat.atlassian.net/browse/RHAI-11016
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-111064' # https://redhat.atlassian.net/browse/RHAI-10983
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-111759' # https://redhat.atlassian.net/browse/RHAI-10957
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-102271' # https://redhat.atlassian.net/browse/RHAI-10742
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-102272' # https://redhat.atlassian.net/browse/RHAI-10688
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-102554' # https://redhat.atlassian.net/browse/RHAI-10640
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-102554' # https://redhat.atlassian.net/browse/RHAI-10639
+          component: 'odh-trustyai-service-v2-25'
+        - key: 'CVE-2026-102460' # https://redhat.atlassian.net/browse/RHAI-10508
+          component: 'odh-trustyai-service-v2-25'
+        - key: 'CVE-2026-59951' # https://redhat.atlassian.net/browse/RHAI-10201
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-73619' # https://redhat.atlassian.net/browse/RHAI-10153
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-102276' # https://redhat.atlassian.net/browse/RHAI-8191
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-97687' # https://redhat.atlassian.net/browse/RHAI-7881
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-97689' # https://redhat.atlassian.net/browse/RHAI-7719
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-102278' # https://redhat.atlassian.net/browse/RHAI-7580
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-92787' # https://redhat.atlassian.net/browse/RHAI-7208
+          component: 'odh-feature-server-v2-25'
+        - key: 'CVE-2026-63209' # https://redhat.atlassian.net/browse/RHAI-5316
+          component: 'odh-pipeline-runtime-pytorch-llmcompressor-cuda-py312-v2-25'
+        - key: 'CVE-2026-63209' # https://redhat.atlassian.net/browse/RHAI-5310
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-63209' # https://redhat.atlassian.net/browse/RHAI-5262
+          component: 'odh-data-science-pipelines-argo-argoexec-v2-25'
+        - key: 'CVE-2026-104851' # https://redhat.atlassian.net/browse/RHAI-4783
+          component: 'odh-model-registry-job-async-upload-v2-25'
+
+        - key: 'CVE-2026-63374' # https://redhat.atlassian.net/browse/RHAI-3941
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+
+        - key: 'CVE-2026-93599' # https://redhat.atlassian.net/browse/RHAI-2190
+          component: 'odh-ml-pipelines-runtime-generic-v2-25'
+        - key: 'CVE-2026-112902' # https://redhat.atlassian.net/browse/RHAI-19232
+          component: 'odh-llama-stack-core-v2-25'
+      issues:
+          fixed:
+            - id: RHAI-128183
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-122897
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-122887
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-122703
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-122676
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-120457
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-119639
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-119470
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-117833
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-116803
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-116418
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-113928
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-113043
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-113042
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-112363
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-111111
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-111110
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-108819
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-103447
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-101515
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-101514
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-100753
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-100752
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-100361
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-100360
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-99634
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-60194
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-60191
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-60188
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-60184
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-59986
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-59984
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-59436
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-59061
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-58958
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-58763
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-58675
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-58673
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-58664
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-58662
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-57860
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-57859
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-57664
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-57659
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-51164
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-51162
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-51161
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-51160
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-51159
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-51158
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-51156
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-51155
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-51154
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-51152
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-51146
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-51144
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-51143
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-51140
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-50475
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-49462
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-48819
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-48691
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-48686
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-45204
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-23505
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-23274
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-23026
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-22975
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-22956
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-22953
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-22892
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-22769
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-22763
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-22762
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-22760
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-22741
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-22731
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-22722
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-22716
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21578
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21396
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21328
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21327
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21325
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21178
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21160
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21159
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21158
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21157
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21156
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21155
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21147
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21146
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21130
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21007
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-21001
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20999
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20998
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20997
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20996
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20995
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20993
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20992
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20991
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20990
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20989
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20988
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20986
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20981
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20980
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20979
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20977
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20951
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20931
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20930
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20929
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20910
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20890
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20868
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20865
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20858
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20851
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20842
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20836
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20833
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20815
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20814
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20806
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20805
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20548
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20546
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20540
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20538
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20537
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20535
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20534
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20532
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20531
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20530
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20528
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20526
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20525
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20523
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20522
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20521
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20520
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20519
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20518
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20517
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20516
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20513
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20511
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20509
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20507
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20506
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20505
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20504
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20503
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20502
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20501
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20497
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20495
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20494
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20493
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20492
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20491
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20490
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20488
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20487
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20485
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20484
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20483
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20482
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20354
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20352
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20351
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20350
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20349
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20348
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20346
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20345
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20344
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20343
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20342
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20341
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20336
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20335
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20333
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20331
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20330
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20329
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-19898
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-19885
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-19848
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-19784
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-19577
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-19333
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-19331
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-19325
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-19295
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-19235
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-19233
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18931
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18916
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18780
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18775
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18684
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18662
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18661
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18466
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18464
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18463
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18460
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18455
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18187
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18149
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18111
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18108
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18070
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18068
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18048
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18039
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18034
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-18019
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17977
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17966
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17933
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17923
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17862
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17808
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17806
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17531
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17528
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17300
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17234
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17148
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17145
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17144
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17137
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17136
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17135
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17134
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17132
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17130
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17129
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17123
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17122
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17121
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17120
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17119
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17107
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17103
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17101
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17100
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17099
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-17098
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16818
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16680
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16671
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16669
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16668
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16667
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16664
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16662
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16661
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16659
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16657
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16655
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16654
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16652
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16651
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16602
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16601
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16567
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-16503
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-15629
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-15624
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-15618
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-15289
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-15271
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-15068
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-15031
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-14994
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-14964
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-14782
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-14740
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-14672
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-14346
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-14279
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-14112
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-14072
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-14033
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13947
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13912
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13862
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13794
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13692
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13611
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13565
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13552
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13513
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13503
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13477
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13405
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13321
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13279
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13247
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13104
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-13034
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12948
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12831
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12830
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12827
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12826
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12825
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12824
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12823
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12822
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12654
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12553
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12449
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12355
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12213
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12113
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-12018
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-11890
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-11808
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-11646
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-11600
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-11499
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-11405
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-11304
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-11187
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-11147
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-11114
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-11054
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-11016
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-10983
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-10957
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-10742
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-10688
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-10640
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-10639
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-10508
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-10201
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-10153
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-8191
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-7881
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-7719
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-7580
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-7208
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-5316
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-5310
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-5262
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-4783
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-3941
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-2190
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-19232
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-91044
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-20192
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-19841
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-10213
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-139165
+              public: true
+              source: redhat.atlassian.net
