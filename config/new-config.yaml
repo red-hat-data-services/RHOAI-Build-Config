@@ -10,6 +10,10 @@ config:
 
     - version: v4.16
       discontinued-range: '>=3.0.0'
+      skip-bundles:
+        # TEMP: 2.25.14 v4.16 prod push blocked by IIB timeouts (managed-9nd4s); skip unblocks the PCC refresh and 3.6 GA.
+        # Remove after the push lands AND a forced refresh-pcc run (force-pcc-regeneration) confirms catalog-v4.16 picks it up.
+        - rhods-operator.2.25.14
 
     - version: v4.17
       discontinued-range: '>=3.0.0'
