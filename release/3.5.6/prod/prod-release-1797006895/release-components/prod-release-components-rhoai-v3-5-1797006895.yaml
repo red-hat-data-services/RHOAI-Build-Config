@@ -1,0 +1,29 @@
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Release
+metadata:
+  name: "rhoai-v3-5-prod-1797006895"
+  namespace: rhoai-tenant
+  labels:
+    konflux-release-data/rbc-release-commit: "822a7ce125eaccd5d2980cb92dbb3970850b7c9b"
+    konflux-release-data/artifact-type: components
+    konflux-release-data/environment: prod
+    appstudio.openshift.io/application: "rhoai-v3-5"
+spec:
+  gracePeriodDays: 30
+  releasePlan: "rhoai-onprem-v3-5-components-prod"
+  snapshot: rhoai-v3-5-1796993809
+  data:
+    version: "3.5.6"
+    releaseNotes:
+      cves:
+        - key: 'CVE-2026-122299' # https://redhat.atlassian.net/browse/RHAI-137226
+          component: 'odh-kserve-autogluon-server-v3-5'
+      issues:
+          fixed:
+            - id: RHAI-137226
+              public: true
+              source: redhat.atlassian.net
+            - id: RHAI-136723
+              public: true
+              source: redhat.atlassian.net
+
