@@ -1,0 +1,19 @@
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Snapshot
+metadata:
+  name: "rhoai-fbc-fragment-ocp-420-1797004787"
+  namespace: rhoai-tenant
+  labels:
+    test.appstudio.openshift.io/type: override
+    konflux-release-data/rbc-release-commit: "822a7ce125eaccd5d2980cb92dbb3970850b7c9b"
+    konflux-release-data/ocp-version: "ocp-420"
+    konflux-release-data/artifact-type: fbc
+spec:
+  application: "rhoai-fbc-fragment-ocp-420"
+  components:
+    - name: "rhoai-fbc-fragment-ocp-420"
+      containerImage: "quay.io/rhoai/rhoai-fbc-fragment@sha256:99f62af39cf2914f702001375b660989cdfb6f3cad0ed0c4374c28f5a58fd5b9"
+      source:
+        git:
+          url: "https://github.com/red-hat-data-services/RHOAI-Build-Config"
+          revision: "e258ff88ed50d6e6c670c1a5d8bd09cedfe718a0"
