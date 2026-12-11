@@ -252,6 +252,8 @@ ARG ODH_DATA_CONNECT_HUB_CONTROLLER_GIT_URL=
 ARG ODH_DATA_CONNECT_HUB_CONTROLLER_GIT_COMMIT=
 ARG ODH_LLM_D_KV_PVC_EVICTOR_GIT_URL=
 ARG ODH_LLM_D_KV_PVC_EVICTOR_GIT_COMMIT=
+ARG ODH_MOD_ARCH_AI_SAFETY_GIT_URL=
+ARG ODH_MOD_ARCH_AI_SAFETY_GIT_COMMIT=
 
 # Core bundle labels.
 LABEL operators.operatorframework.io.bundle.mediatype.v1=registry+v1
@@ -516,7 +518,9 @@ LABEL \
       odh-data-connect-hub-controller.git.url="${ODH_DATA_CONNECT_HUB_CONTROLLER_GIT_URL}" \
       odh-data-connect-hub-controller.git.commit="${ODH_DATA_CONNECT_HUB_CONTROLLER_GIT_COMMIT}" \
       odh-llm-d-kv-pvc-evictor.git.url="${ODH_LLM_D_KV_PVC_EVICTOR_GIT_URL}" \
-      odh-llm-d-kv-pvc-evictor.git.commit="${ODH_LLM_D_KV_PVC_EVICTOR_GIT_COMMIT}"
+      odh-llm-d-kv-pvc-evictor.git.commit="${ODH_LLM_D_KV_PVC_EVICTOR_GIT_COMMIT}" \
+      odh-mod-arch-ai-safety.git.url="${ODH_MOD_ARCH_AI_SAFETY_GIT_URL}" \
+      odh-mod-arch-ai-safety.git.commit="${ODH_MOD_ARCH_AI_SAFETY_GIT_COMMIT}"
 # Copy files to locations specified by labels.
 
 LABEL com.redhat.component="odh-operator-bundle" \
