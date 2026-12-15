@@ -3,12 +3,20 @@ patch:
     name: rhods-operator
     defaultChannel: stable-3.x
   olm.channels:
-    - name: beta
+    - name: stable-3.x
       package: rhods-operator
       schema: olm.channel
       entries:
-        - name: rhods-operator.3.7.0-ea.1
-          skipRange: '>=3.6.0 <3.7.0'
+        - name: rhods-operator.3.7.0
+          replaces: rhods-operator.3.5.6
+          skipRange: '>=3.5.3 <3.7.0'
+    - name: stable-3.7
+      package: rhods-operator
+      schema: olm.channel
+      entries:
+        - name: rhods-operator.3.7.0
+          replaces: rhods-operator.3.5.6
+          skipRange: '>=3.5.3 <3.7.0'
   olm.bundle:
-    - quay.io/rhoai/odh-operator-bundle@sha256:28ffc1d8756eb38d9572b395dc5afee3ab1c8527270328683253633f0bf19720
+    - quay.io/rhoai/odh-operator-bundle@sha256:58a856b7243bc7fc6558cb793424f2ee2e20aba3c7306e9c223c323dfe52f6a0
     # only for nudging purpose
