@@ -4,8 +4,8 @@ kind: PipelineRun
 metadata:
   name: odh-operator-bundle-on-pull-request-{{pull_request_number}}
   labels:
-    appstudio.openshift.io/application: rhoai-v3-7-ea-1
-    appstudio.openshift.io/component: odh-operator-bundle-v3-7-ea-1
+    appstudio.openshift.io/application: rhoai-v3-7
+    appstudio.openshift.io/component: odh-operator-bundle-v3-7
     pipelines.appstudio.openshift.io/type: build
   namespace: rhoai-tenant
   annotations:
@@ -18,7 +18,7 @@ metadata:
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/on-cel-expression: |
       event == "pull_request"
-      && target_branch == "rhoai-3.7-ea.1"
+      && target_branch == "rhoai-3.7"
       && konflux_cluster == "stone-prod-p02"
       && ( "bundle/**".pathChanged() || ".tekton/odh-operator-bundle-pull-request.yaml".pathChanged() )
       && files.all.exists(p, !p.matches('^bundle/bundle-patch\\.yaml$'))
@@ -31,7 +31,7 @@ spec:
   - name: output-image
     value: quay.io/rhoai/odh-operator-bundle:on-pr-{{pull_request_number}}
   - name: rhoai-version
-    value: "3.7.0-ea.1"
+    value: "3.7.0"
   - name: dockerfile
     value: bundle/Dockerfile
   - name: path-context
@@ -54,11 +54,11 @@ spec:
     - name: url
       value: https://github.com/red-hat-data-services/konflux-central.git
     - name: revision
-      value: 'rhoai-3.7-ea.1'
+      value: 'rhoai-3.7'
     - name: pathInRepo
       value: pipelines/container-build.yaml
   taskRunTemplate:
-    serviceAccountName: build-pipeline-odh-operator-bundle-v3-7-ea-1
+    serviceAccountName: build-pipeline-odh-operator-bundle-v3-7
   workspaces:
   - name: git-auth
     secret:
