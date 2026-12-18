@@ -124,7 +124,7 @@ jobs:
           # For nightly: append -nightly to the branch name (e.g. rhoai-3.6-nightly)
           IMAGE_TAG="${GITHUB_REF_NAME}-nightly"
           echo "Fetching operator image tag: ${IMAGE_TAG}"
-          INSPECT_OUTPUT=$(skopeo inspect --no-tags "docker://quay.io/rhoai/odh-rhel9-operator:${IMAGE_TAG}")
+          INSPECT_OUTPUT=$(skopeo inspect --no-tags "docker://quay.io/rhoai/odh-rhel10-operator:${IMAGE_TAG}")
 
           DIGEST=$(echo "${INSPECT_OUTPUT}" | jq -r '.Digest // empty')
           GIT_URL=$(echo "${INSPECT_OUTPUT}" | jq -r '.Labels["git.url"] // .Labels["github.url"] // empty')
@@ -138,7 +138,7 @@ jobs:
             exit 1
           fi
 
-          OPERATOR_IMAGE_REF="quay.io/rhoai/odh-rhel9-operator@${DIGEST}"
+          OPERATOR_IMAGE_REF="quay.io/rhoai/odh-rhel10-operator@${DIGEST}"
           # Extract owner/repo for actions/checkout (strip https://github.com/ prefix)
           OPERATOR_REPO="${GIT_URL#https://github.com/}"
           OPERATOR_REPO="${OPERATOR_REPO%/}"
