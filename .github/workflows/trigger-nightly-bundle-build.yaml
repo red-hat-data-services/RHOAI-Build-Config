@@ -24,7 +24,15 @@ jobs:
     steps:
       - name: Get Current branch name
         shell: bash
-        run: echo "branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}" >> $GITHUB_OUTPUT
+        run: |
+          branch="${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          # Feast release freshness applies to supported trains from 3.6 onward.
+          if [[ "$branch" =~ ^rhoai-([0-9]+)\.([0-9]+)(-ea\.[0-9]+)?$ ]] &&
+             (( 10#${BASH_REMATCH[1]} > 3 ||
+                (10#${BASH_REMATCH[1]} == 3 && 10#${BASH_REMATCH[2]} >= 6) )); then
+            echo 'validate_feast=true' >> "$GITHUB_OUTPUT"
+          fi
         id: get_branch
       - name: Generate GitHub App token
         id: app-token
@@ -60,6 +68,7 @@ jobs:
   
           pip install --default-timeout=100 -r utils/utils/bundle-processor/requirements.txt
       - name: Process Operator Bundle
+        shell: bash
         env:
           BRANCH: ${{ steps.get_branch.outputs.branch }}
           OC_TOKEN: ${{ secrets.KONFLUX_INTERNAL_OC_TOKEN }}
@@ -90,12 +99,52 @@ jobs:
           #Invoke Bundle processor to patch the catalog
           python3 utils/utils/bundle-processor/bundle-processor.py -op bundle-patch -b ${BUILD_CONFIG_PATH} -c ${BUNDLE_CSV_PATH} -p ${PATCH_YAML_PATH} -sn ${SNAPSHOT_JSON_PATH} -o ${OUTPUT_FILE_PATH} -v ${BRANCH} -a ${ANNOTATION_YAML_PATH} --push-pipeline-yaml-path ${PUSH_PIPELINE_PATH} --push-pipeline-operation disable
           cp -r ${RAW_INPUTS_DIR}/* ${BRANCH}/bundle
-          
-          # Update the schedule file to trigger the nightly build 
-          echo $(date +'%d-%m-%Y %H:%M:%S:%3N') > ${BRANCH}/schedule/bundle-tekton-trigger.txt
-          
-          #disable CI builds while nightly runs
-          
+
+      - name: Generate read token for Feast release provenance
+        id: feast-provenance-token
+        if: ${{ steps.get_branch.outputs.validate_feast == 'true' }}
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.RHOAI_DEVOPS_APP_ID }}
+          private-key: ${{ secrets.RHOAI_DEVOPS_APP_PRIVATE_KEY }}
+          owner: ${{ env.GITHUB_ORG }}
+          repositories: rhods-devops-infra,feast,feast-module-operator
+          permission-contents: read
+
+      - name: Checkout the Feast release validator
+        if: ${{ steps.get_branch.outputs.validate_feast == 'true' }}
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          repository: red-hat-data-services/rhods-devops-infra
+          ref: main
+          path: release-validation
+          token: ${{ steps.feast-provenance-token.outputs.token }}
+          persist-credentials: false
+          sparse-checkout: tools/modular-operators-manifest-validator
+
+      - name: Require Feast release freshness
+        if: ${{ steps.get_branch.outputs.validate_feast == 'true' }}
+        shell: bash
+        env:
+          BRANCH: ${{ steps.get_branch.outputs.branch }}
+          GH_TOKEN: ${{ steps.feast-provenance-token.outputs.token }}
+          RHOAI_QUAY_RO_USERNAME: ${{ secrets.RHOAI_QUAY_RO_USERNAME }}
+          RHOAI_QUAY_RO_TOKEN: ${{ secrets.RHOAI_QUAY_RO_TOKEN }}
+        run: |
+          if ! command -v skopeo >/dev/null; then
+            microdnf install -y skopeo
+          fi
+          printf '%s\n' "$RHOAI_QUAY_RO_TOKEN" |
+            skopeo login --username "$RHOAI_QUAY_RO_USERNAME" --password-stdin quay.io/rhoai
+          python3 release-validation/tools/modular-operators-manifest-validator/scripts/check_feast_release.py \
+            --release-branch "$BRANCH" \
+            --bundle-csv "$BRANCH/bundle/manifests/rhods-operator.clusterserviceversion.yaml"
+
+      - name: Update the nightly bundle trigger
+        env:
+          BRANCH: ${{ steps.get_branch.outputs.branch }}
+        run: |
+          date +'%d-%m-%Y %H:%M:%S:%3N' > "$BRANCH/schedule/bundle-tekton-trigger.txt"
 
       - name: Commit and push the changes to release branch
         working-directory: ${{ steps.get_branch.outputs.branch }}
