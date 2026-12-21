@@ -254,6 +254,8 @@ ARG ODH_LLM_D_KV_PVC_EVICTOR_GIT_URL=
 ARG ODH_LLM_D_KV_PVC_EVICTOR_GIT_COMMIT=
 ARG ODH_MOD_ARCH_AI_SAFETY_GIT_URL=
 ARG ODH_MOD_ARCH_AI_SAFETY_GIT_COMMIT=
+ARG ODH_EVAL_HUB_PROMPTFOO_GIT_URL=
+ARG ODH_EVAL_HUB_PROMPTFOO_GIT_COMMIT=
 
 # Core bundle labels.
 LABEL operators.operatorframework.io.bundle.mediatype.v1=registry+v1
@@ -520,7 +522,9 @@ LABEL \
       odh-llm-d-kv-pvc-evictor.git.url="${ODH_LLM_D_KV_PVC_EVICTOR_GIT_URL}" \
       odh-llm-d-kv-pvc-evictor.git.commit="${ODH_LLM_D_KV_PVC_EVICTOR_GIT_COMMIT}" \
       odh-mod-arch-ai-safety.git.url="${ODH_MOD_ARCH_AI_SAFETY_GIT_URL}" \
-      odh-mod-arch-ai-safety.git.commit="${ODH_MOD_ARCH_AI_SAFETY_GIT_COMMIT}"
+      odh-mod-arch-ai-safety.git.commit="${ODH_MOD_ARCH_AI_SAFETY_GIT_COMMIT}" \
+      odh-eval-hub-promptfoo.git.url="${ODH_EVAL_HUB_PROMPTFOO_GIT_URL}" \
+      odh-eval-hub-promptfoo.git.commit="${ODH_EVAL_HUB_PROMPTFOO_GIT_COMMIT}"
 # Copy files to locations specified by labels.
 
 LABEL com.redhat.component="odh-operator-bundle" \
