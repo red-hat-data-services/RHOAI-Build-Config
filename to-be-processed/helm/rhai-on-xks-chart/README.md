@@ -1,8 +1,8 @@
 # RHAI on XKS Helm Chart
 
-Red Hat AI Inference Helm chart for non-OLM installation on external Kubernetes services (AWS, Azure, CoreWeave).
+Red Hat AI Inference Helm chart for non-OLM installation on external Kubernetes services (AWS, Azure, GKE, CoreWeave).
 
-This chart installs the RHAI operator and its cloud manager components. Exactly one cloud provider (AWS, Azure, or CoreWeave) must be enabled.
+This chart installs the RHAI operator and its cloud manager components. Exactly one cloud provider (AWS, Azure, GKE, or CoreWeave) must be enabled.
 
 ## Table of Contents
 
@@ -15,6 +15,7 @@ This chart installs the RHAI operator and its cloud manager components. Exactly 
   - [Installation](#installation)
     - [AWS](#aws)
     - [Azure](#azure)
+    - [GKE](#gke)
     - [CoreWeave](#coreweave)
   - [How It Works](#how-it-works)
     - [Inference Gateway](#inference-gateway)
@@ -35,7 +36,9 @@ This chart installs the RHAI operator and its cloud manager components. Exactly 
 - Pull secret for `registry.redhat.io` (see [Pull Secrets](#pull-secrets) below)
 - For platform auth gateway: the `xks-gateway` subchart is included as an optional dependency
   (disabled by default). Set `xks-gateway.enabled=true`, along with `xks-gateway.gateway.domain`
-  and OIDC values, to create gateway resources.
+  and OIDC values, to create gateway resources. See the
+  [AKS deployment guide](../../docs/xks-gateway-aks.md) for the validated end-to-end path,
+  or the [shared deployment guide](../../docs/xks-gateway-deployment.md).
 
 ## Pull Secrets
 
@@ -96,6 +99,17 @@ helm upgrade rhaii ./charts/rhai-on-xks-chart/ \
   --set-file imagePullSecret.dockerConfigJson=/path/to/auth.json
 ```
 
+### GKE
+
+```bash
+helm upgrade rhaii ./charts/rhai-on-xks-chart/ \
+  --install --create-namespace \
+  --namespace rhai-gitops \
+  --set gcloud.enabled=true \
+  --set-json 'components.kserve.gateway.allowedRoutes.namespaces={"from":"Selector","selector":{"matchLabels":{"inference-gateway-access":"true"}}}' \
+  --set-file imagePullSecret.dockerConfigJson=/path/to/auth.json
+```
+
 ### CoreWeave
 
 ```bash
@@ -127,8 +141,12 @@ This is separate from the KServe **inference gateway** below.
 | | Inference gateway | Platform auth gateway |
 |---|---|---|
 | Chart values | `gateway.hostname`, `gateway.tls` | `xks-gateway.gateway.*` (subchart) |
-| Gateway CR | `inference-gateway` (apps namespace) | `default-gateway` (cluster-scoped, reconciled in `rh-ai-gateway`) |
+| Primary resource | Gateway CR `inference-gateway` (apps namespace) | GatewayConfig CR `default-gateway` (cluster-scoped; the operator creates the Gateway `rh-ai-gateway` in `rh-ai-gateway`) |
 | Purpose | KServe model inference HTTPRoutes | OIDC auth proxy + platform ingress (`kube-auth-proxy`) |
+
+For a full deployment walkthrough, see the
+[AKS deployment guide](../../docs/xks-gateway-aks.md) (validated with Microsoft Entra ID)
+or the [shared deployment guide](../../docs/xks-gateway-deployment.md).
 
 The `xks-gateway` subchart is included as an optional dependency (disabled by default). To enable the auth gateway, set these values:
 
@@ -275,7 +293,7 @@ When using a custom applications namespace, keep it to 55 characters or fewer so
 
 ## Managed Dependencies
 
-The KubernetesEngine CRs (AWS, Azure, or CoreWeave) manage the following dependencies. Each can be set to `Managed` (operator handles installation and lifecycle) or `Unmanaged` (you manage it yourself):
+The KubernetesEngine CRs (AWS, Azure, GKE, or CoreWeave) manage the following dependencies. Each can be set to `Managed` (operator handles installation and lifecycle) or `Unmanaged` (you manage it yourself):
 
 | Dependency | Description |
 | --- | --- |
@@ -415,6 +433,11 @@ kubectl delete crd azurekubernetesengines.infrastructure.opendatahub.io
 **CoreWeave:**
 ```bash
 kubectl delete crd coreweavekubernetesengines.infrastructure.opendatahub.io
+```
+
+**GKE:**
+```bash
+kubectl delete crd googlekubernetesengines.infrastructure.opendatahub.io
 ```
 
 ### Clean up namespaces
