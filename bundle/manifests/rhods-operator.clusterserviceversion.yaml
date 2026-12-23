@@ -112,8 +112,8 @@ metadata:
     capabilities: Full Lifecycle
     categories: AI/Machine Learning, Big Data
     certified: "False"
-    containerImage: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:dd014d5f8e66ad58ec199260cf50c807e906a590c82d0addbb177faa52b2a2d1"
-    createdAt: "2026-12-23T03:35:05Z"
+    containerImage: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:ea4429fb9fa43094a7cd59a9ecd4295f0d235f273b00fb95a65b89b4e8ec6a4c"
+    createdAt: "2026-12-23T04:00:54Z"
     description: Operator for deployment and management of Red Hat OpenShift AI
     features.operators.openshift.io/cnf: "false"
     features.operators.openshift.io/cni: "false"
@@ -474,6 +474,17 @@ spec:
           verbs:
           - create
           - get
+        - apiGroups:
+          - authorization.observability.openshift.io
+          resources:
+          - monitoringstacks
+          - prometheusrules
+          - servicemonitors
+          - thanosqueriers
+          verbs:
+          - create
+          - delete
+          - update
         - apiGroups:
           - autoscaling
           resources:
@@ -1681,7 +1692,7 @@ spec:
                 - name: RELATED_IMAGE_ODH_MLMD_GRPC_SERVER_IMAGE
                   value: "registry.redhat.io/rhoai/odh-mlmd-grpc-server-rhel9@sha256:f56dee1cd80eaf44a5c8e0d54d759ef14ea9827dd17b9e1f640f5d161dff00b1"
                 - name: RELATED_IMAGE_ODH_ML_PIPELINES_API_SERVER_V2_IMAGE
-                  value: "registry.redhat.io/rhoai/odh-ml-pipelines-api-server-v2-rhel9@sha256:b722e3feab768534931a0b4550f26a92abcfcab00e9e6d7ca380b391d3bcb7a6"
+                  value: "registry.redhat.io/rhoai/odh-ml-pipelines-api-server-v2-rhel9@sha256:409c78fc93f1603b6a32a0a5e66feb24c5567ae1d3f852072169e77d7b9137e0"
                 - name: RELATED_IMAGE_ODH_ML_PIPELINES_DRIVER_IMAGE
                   value: "registry.redhat.io/rhoai/odh-ml-pipelines-driver-rhel9@sha256:85a1a4345172d92bbf28bcfee4385d0242787512dac9874de1292bbe03a75709"
                 - name: RELATED_IMAGE_ODH_ML_PIPELINES_LAUNCHER_IMAGE
@@ -1707,7 +1718,7 @@ spec:
                 - name: RELATED_IMAGE_ODH_MODEL_REGISTRY_IMAGE
                   value: "registry.redhat.io/rhoai/odh-model-registry-rhel9@sha256:14eafe27bbcd0c038ead70c57e97dc5245830dc16039506a8b337a78041e8c9d"
                 - name: RELATED_IMAGE_ODH_MODEL_REGISTRY_JOB_ASYNC_UPLOAD_IMAGE
-                  value: "registry.redhat.io/rhoai/odh-model-registry-job-async-upload-rhel9@sha256:54edf5a07e79e283d359f1436a9c104468f6f6101e2a18378bb70d16583fd0fd"
+                  value: "registry.redhat.io/rhoai/odh-model-registry-job-async-upload-rhel9@sha256:09bf99cad5fc438c00318706341a79329a82a57e163a7e18ad9f628fae86dd4c"
                 - name: RELATED_IMAGE_ODH_MODEL_REGISTRY_OPERATOR_IMAGE
                   value: "registry.redhat.io/rhoai/odh-model-registry-operator-rhel9@sha256:58a2e4365ad45c48dad1015c7d6bb09235a5b8913bd2263e58dd76567a335efc"
                 - name: RELATED_IMAGE_ODH_MOD_ARCH_MODEL_REGISTRY_IMAGE
@@ -1788,7 +1799,7 @@ spec:
                   value: registry.redhat.io/openshift4/ose-cli-rhel9@sha256:5a237947139fa91d0bf0dc4367e497c70c90f8163e214ba48cd719cb2f93e53b
                 - name: RELATED_IMAGE_RHAIIS_VLLM_SPYRE_IMAGE
                   value: registry.redhat.io/rhaiis/vllm-spyre-rhel9@sha256:f36864ec0d7a18a3143296ba2e624eca1fa6ba0af87a7196b325384785bbcf4b
-                image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:dd014d5f8e66ad58ec199260cf50c807e906a590c82d0addbb177faa52b2a2d1"
+                image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:ea4429fb9fa43094a7cd59a9ecd4295f0d235f273b00fb95a65b89b4e8ec6a4c"
                 imagePullPolicy: Always
                 livenessProbe:
                   httpGet:
@@ -2026,8 +2037,8 @@ spec:
     type: MutatingAdmissionWebhook
     webhookPath: /mutate-hardware-profile
   relatedImages:
-  - name: odh-rhel9-operator-dd014d5f8e66ad58ec199260cf50c807e906a590c82d0addbb177faa52b2a2d1-annotation
-    image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:dd014d5f8e66ad58ec199260cf50c807e906a590c82d0addbb177faa52b2a2d1"
+  - name: odh-rhel9-operator-ea4429fb9fa43094a7cd59a9ecd4295f0d235f273b00fb95a65b89b4e8ec6a4c-annotation
+    image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:ea4429fb9fa43094a7cd59a9ecd4295f0d235f273b00fb95a65b89b4e8ec6a4c"
   - name: ose-cli-bc35a9fc663baf0d6493cc57e89e77a240a36c43cf38fb78d8e61d3b87cf5cc5-annotation
     image: registry.redhat.io/openshift4/ose-cli@sha256:bc35a9fc663baf0d6493cc57e89e77a240a36c43cf38fb78d8e61d3b87cf5cc5
   - name: ose-cli-75bf9b911b6481dcf29f7942240d1555adaa607eec7fc61bedb7f624f87c36d4-annotation
@@ -2103,7 +2114,7 @@ spec:
   - name: odh_mlmd_grpc_server_image
     image: "registry.redhat.io/rhoai/odh-mlmd-grpc-server-rhel9@sha256:f56dee1cd80eaf44a5c8e0d54d759ef14ea9827dd17b9e1f640f5d161dff00b1"
   - name: odh_ml_pipelines_api_server_v2_image
-    image: "registry.redhat.io/rhoai/odh-ml-pipelines-api-server-v2-rhel9@sha256:b722e3feab768534931a0b4550f26a92abcfcab00e9e6d7ca380b391d3bcb7a6"
+    image: "registry.redhat.io/rhoai/odh-ml-pipelines-api-server-v2-rhel9@sha256:409c78fc93f1603b6a32a0a5e66feb24c5567ae1d3f852072169e77d7b9137e0"
   - name: odh_ml_pipelines_driver_image
     image: "registry.redhat.io/rhoai/odh-ml-pipelines-driver-rhel9@sha256:85a1a4345172d92bbf28bcfee4385d0242787512dac9874de1292bbe03a75709"
   - name: odh_ml_pipelines_launcher_image
@@ -2129,7 +2140,7 @@ spec:
   - name: odh_model_registry_image
     image: "registry.redhat.io/rhoai/odh-model-registry-rhel9@sha256:14eafe27bbcd0c038ead70c57e97dc5245830dc16039506a8b337a78041e8c9d"
   - name: odh_model_registry_job_async_upload_image
-    image: "registry.redhat.io/rhoai/odh-model-registry-job-async-upload-rhel9@sha256:54edf5a07e79e283d359f1436a9c104468f6f6101e2a18378bb70d16583fd0fd"
+    image: "registry.redhat.io/rhoai/odh-model-registry-job-async-upload-rhel9@sha256:09bf99cad5fc438c00318706341a79329a82a57e163a7e18ad9f628fae86dd4c"
   - name: odh_model_registry_operator_image
     image: "registry.redhat.io/rhoai/odh-model-registry-operator-rhel9@sha256:58a2e4365ad45c48dad1015c7d6bb09235a5b8913bd2263e58dd76567a335efc"
   - name: odh_mod_arch_model_registry_image
