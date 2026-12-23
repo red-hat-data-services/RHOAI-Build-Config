@@ -19,7 +19,7 @@ rhaiOperator:
   namespace: redhat-ods-operator
   applicationsNamespace: redhat-ods-applications
   # Manager container image
-  image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:0a1c2af66049e69fd4a3412def6d46adb3365a38d6ecce237607adfac76e9d7b" # image is updated during Helm chart build by konflux
+  image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:9940a681aefdd3ad90acdf9a87f1b3c596f0b5542038282386d053fb196b72c4" # image is updated during Helm chart build by konflux
   # Image pull policy
   imagePullPolicy: Always
   # Number of operator replicas
@@ -45,13 +45,13 @@ rhaiOperator:
     - name: RELATED_IMAGE_ODH_KSERVE_AGENT_IMAGE
       value: "registry.redhat.io/rhoai/odh-kserve-agent-rhel9@sha256:96900446aa9f0baed2772ba392fdc7a3286724773af4905e571bc4831bddca11"
     - name: RELATED_IMAGE_ODH_KSERVE_CONTROLLER_IMAGE
-      value: "registry.redhat.io/rhoai/odh-kserve-controller-rhel9@sha256:b4d4f387b126041c2f6a3263e1fd988b9b5954bc649e8f9b9f586318beab2b43"
+      value: "registry.redhat.io/rhoai/odh-kserve-controller-rhel9@sha256:13b3b135cf81e15e10777d128eac0fa65fe4f9804d8b099c838f5855540ad8cb"
     - name: RELATED_IMAGE_ODH_KSERVE_LLMISVC_CONTROLLER_IMAGE
       value: "registry.redhat.io/rhoai/odh-kserve-llmisvc-controller-rhel9@sha256:dc744276ddba05dfd89cea2cf5b0a6d974880fed1d7d8a4494e2e01202d44373"
     - name: RELATED_IMAGE_ODH_KSERVE_ROUTER_IMAGE
       value: "registry.redhat.io/rhoai/odh-kserve-router-rhel9@sha256:cc4d5ea55ffeb0e573bfd266413a6ec0aef4639bf93a7031562dcbb34af638ca"
     - name: RELATED_IMAGE_ODH_KSERVE_STORAGE_INITIALIZER_IMAGE
-      value: "registry.redhat.io/rhoai/odh-kserve-storage-initializer-rhel9@sha256:fb69bbdc14cc908013717919a7e35a806da5cdd621bfb8679411483760211a6a"
+      value: "registry.redhat.io/rhoai/odh-kserve-storage-initializer-rhel9@sha256:608502634c47200c94eef655c702742a351a155e202f8a8d332c5a18c779fae8"
     - name: RELATED_IMAGE_ODH_LATENCY_PREDICTOR_PREDICTION_IMAGE
       value: "registry.redhat.io/rhoai/odh-latency-predictor-prediction-rhel9@sha256:e2b731f6230ad2df94636848ac9c2decdfc8150bbff79d4a19ed1faa0bf3108f"
     - name: RELATED_IMAGE_ODH_LATENCY_PREDICTOR_TRAINING_IMAGE
@@ -107,7 +107,7 @@ rhaiOperator:
     - name: RELATED_IMAGE_ODH_AI_GATEWAY_PAYLOAD_PROCESSING_IMAGE
       value: "registry.redhat.io/rhoai/odh-ai-gateway-payload-processing-rhel9@sha256:73b42d2341b40d195c5c268ee23bc634d26537b80bb6f50f7867349e65657da9"
     - name: RELATED_IMAGE_ODH_KSERVE_MODULE_OPERATOR_IMAGE
-      value: "registry.redhat.io/rhoai/odh-kserve-module-operator-rhel9@sha256:8dcb7b28194b9eb915f25bbfbe52f1fd600f18dbe632bc9021fb35e466a47000"
+      value: "registry.redhat.io/rhoai/odh-kserve-module-operator-rhel9@sha256:7c57f59aaa81d683f81a8bd9b1a85d5ae9a2e62d185a0bc2fe9bbce6f7e75487"
     - name: RELATED_IMAGE_ODH_GUARDRAILS_DETECTOR_HUGGINGFACE_RUNTIME_IMAGE
       value: "registry.redhat.io/rhoai/odh-guardrails-detector-huggingface-runtime-rhel9@sha256:1223369422c6c33140866f242cac66f20c360d4f56482215ece3fb31aba5835d"
     - name: RELATED_IMAGE_ODH_KSERVE_AUTOGLUON_SERVER_IMAGE
@@ -117,9 +117,9 @@ rhaiOperator:
     - name: RELATED_IMAGE_ODH_MLSERVER_CUDA_IMAGE
       value: "registry.redhat.io/rhoai/odh-mlserver-cuda-rhel9@sha256:707954592b5b6e888d91d3e0336a3dfb267761b1138c6a20bbc5c7b8cc31448d"
     - name: RELATED_IMAGE_ODH_MODEL_CONTROLLER_IMAGE
-      value: "registry.redhat.io/rhoai/odh-model-controller-rhel9@sha256:7d6e162d5d3b90725e680bf38d0a74708d50203ba107a6bbc0474616004939a7"
+      value: "registry.redhat.io/rhoai/odh-model-controller-rhel9@sha256:222a39c8a3ece2217240c5bb9bef7b8cd899d29d3eaf9d058ccd9500282745a8"
     - name: RELATED_IMAGE_ODH_MODEL_SERVING_API_IMAGE
-      value: "registry.redhat.io/rhoai/odh-model-serving-api-rhel9@sha256:b11755c5a6bdb95c4b607b92a8649aec34b8d262d6cc9e3a8fc1d5c0f91a5a48"
+      value: "registry.redhat.io/rhoai/odh-model-serving-api-rhel9@sha256:8c36996f5480ad1c425ad16728dcdab9cb0c4222b9e7fb3410b028248f94bffb"
     - name: RELATED_IMAGE_ODH_OPENVINO_MODEL_SERVER_IMAGE
       value: "registry.redhat.io/rhoai/odh-openvino-model-server-rhel9@sha256:c200df55ea363580453a148482e9f9f5f440401d9f7a70e2bcb3d073ca744d03"
     - name: RELATED_IMAGE_ODH_VLLM_CPU_IMAGE
@@ -305,7 +305,7 @@ azure:
     # Cloud Manager operator namespace
     namespace: rhai-cloudmanager-system
     # Cloud Manager container image
-    image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:0a1c2af66049e69fd4a3412def6d46adb3365a38d6ecce237607adfac76e9d7b"
+    image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:9940a681aefdd3ad90acdf9a87f1b3c596f0b5542038282386d053fb196b72c4"
     # Image pull policy
     imagePullPolicy: Always
     # Number of cloud manager replicas
@@ -345,7 +345,7 @@ coreweave:
     # Cloud Manager operator namespace
     namespace: rhai-cloudmanager-system
     # Cloud Manager container image
-    image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:0a1c2af66049e69fd4a3412def6d46adb3365a38d6ecce237607adfac76e9d7b"
+    image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:9940a681aefdd3ad90acdf9a87f1b3c596f0b5542038282386d053fb196b72c4"
     # Image pull policy
     imagePullPolicy: Always
     # Number of cloud manager replicas
@@ -385,7 +385,7 @@ aws:
     # Cloud Manager operator namespace
     namespace: rhai-cloudmanager-system
     # Cloud Manager container image
-    image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:0a1c2af66049e69fd4a3412def6d46adb3365a38d6ecce237607adfac76e9d7b"
+    image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:9940a681aefdd3ad90acdf9a87f1b3c596f0b5542038282386d053fb196b72c4"
     # Image pull policy
     imagePullPolicy: Always
     # Number of cloud manager replicas
