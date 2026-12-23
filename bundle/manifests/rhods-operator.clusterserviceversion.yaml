@@ -118,8 +118,8 @@ metadata:
     capabilities: Full Lifecycle
     categories: AI/Machine Learning, Big Data
     certified: "False"
-    containerImage: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:8482f9af88ea1ead39f89d11c8c5b77dad7682ff78ff686f38b7f1076a4bf05e"
-    createdAt: "2026-12-23T05:00:55Z"
+    containerImage: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:36d4b69ba4aa0ca0d6c7461a2be73ad3f5fb5363bb0c7ac7e0f7887e8b01d8d6"
+    createdAt: "2026-12-23T07:05:49Z"
     description: Operator for deployment and management of Red Hat OpenShift AI
     features.operators.openshift.io/cnf: "false"
     features.operators.openshift.io/cni: "false"
@@ -606,6 +606,14 @@ spec:
           - update
           - watch
         - apiGroups:
+          - cert-manager.io
+          resources:
+          - clusterissuers
+          verbs:
+          - get
+          - list
+          - watch
+        - apiGroups:
           - components.platform.opendatahub.io
           resources:
           - aigateways
@@ -857,6 +865,7 @@ spec:
         - apiGroups:
           - gateway.networking.k8s.io
           resources:
+          - backendtlspolicies
           - gatewayclasses
           - gateways
           - httproutes
@@ -1510,11 +1519,11 @@ spec:
                 - name: RELATED_IMAGE_ODH_CLI_IMAGE
                   value: "registry.redhat.io/rhoai/odh-cli-rhel9@sha256:fc847686fa453c422412a3c83d90178e949ad7780d6768356a7a8921dbd92cbb"
                 - name: RELATED_IMAGE_ODH_CORE_BFF_IMAGE
-                  value: "registry.redhat.io/rhoai/odh-core-bff-rhel9@sha256:8ef5394a0956b278dafb4af0706a22e0189a804d50a6355299b64691165dc3ed"
+                  value: "registry.redhat.io/rhoai/odh-core-bff-rhel9@sha256:8a47244b2f36267ae34d9c1864107a2c14d7c81f58c26deeefdfaa965a859cc3"
                 - name: RELATED_IMAGE_ODH_DASHBOARD_IMAGE
-                  value: "registry.redhat.io/rhoai/odh-dashboard-rhel9@sha256:bd1a7439807e64929f8d59fdf3aa0c37e8cebaa2df38ed5711d33260a652e736"
+                  value: "registry.redhat.io/rhoai/odh-dashboard-rhel9@sha256:404ec36b2a824c2467c4a99b16b968b8e5636ef5cd16c1a8d02ad11e48b1eaeb"
                 - name: RELATED_IMAGE_ODH_DASHBOARD_OPERATOR_IMAGE
-                  value: "registry.redhat.io/rhoai/odh-dashboard-operator-rhel9@sha256:00318f3ef05edaf9cd26bf79d9b55d7f70155afb7dd6ad662c42db1fcbc005a3"
+                  value: "registry.redhat.io/rhoai/odh-dashboard-operator-rhel9@sha256:faf5adfe216db087e1513b0548e1a024f391eb64e521f4b76cfa1d77a1d64224"
                 - name: RELATED_IMAGE_ODH_DATA_CONNECT_HUB_CONTROLLER_IMAGE
                   value: "registry.redhat.io/rhoai/odh-data-connect-hub-controller-rhel9@sha256:0cc233177276fb7e9213c4a0dcc26b47951a41e0271ba56629f4c923cbe044fb"
                 - name: RELATED_IMAGE_ODH_DATA_CONNECT_HUB_FLIGHT_IMAGE
@@ -1644,9 +1653,9 @@ spec:
                 - name: RELATED_IMAGE_ODH_MOD_ARCH_AUTORAG_IMAGE
                   value: "registry.redhat.io/rhoai/odh-mod-arch-autorag-rhel9@sha256:8b9e9d7ddf385b591fb8ccaae637854117a9a8b7c34e8e186697f499663cf85d"
                 - name: RELATED_IMAGE_ODH_MOD_ARCH_DATA_CONNECT_HUB_IMAGE
-                  value: "registry.redhat.io/rhoai/odh-mod-arch-data-connect-hub-rhel9@sha256:da99b8b1653311cfd9df1e91ab887e8ec9b1b5d95af813b7e271f565aa40a750"
+                  value: "registry.redhat.io/rhoai/odh-mod-arch-data-connect-hub-rhel9@sha256:5097552a6303a51280873cc4e1fdfac18690d0d1af1ad8fa685f3cb513f4bb29"
                 - name: RELATED_IMAGE_ODH_MOD_ARCH_DATA_REGISTRY_IMAGE
-                  value: "registry.redhat.io/rhoai/odh-mod-arch-data-registry-rhel9@sha256:d055bca6053695ef8a1a52c5e55b57c1224343e63d4722f87ebc42a02caffeda"
+                  value: "registry.redhat.io/rhoai/odh-mod-arch-data-registry-rhel9@sha256:d32572d8f60ca7390a2f51c193d13cff36de2222b218335bb49d44f3c1ce5dc3"
                 - name: RELATED_IMAGE_ODH_MOD_ARCH_EVAL_HUB_IMAGE
                   value: "registry.redhat.io/rhoai/odh-mod-arch-eval-hub-rhel9@sha256:c46732a4dafb8193d0ee5f01aabd78497a94d8806f94b2d41824785b2ff1d68d"
                 - name: RELATED_IMAGE_ODH_MOD_ARCH_GEN_AI_IMAGE
@@ -1658,7 +1667,7 @@ spec:
                 - name: RELATED_IMAGE_ODH_MOD_ARCH_MODEL_REGISTRY_IMAGE
                   value: "registry.redhat.io/rhoai/odh-mod-arch-model-registry-rhel9@sha256:491d8e6f520918d1118a57e9e4ea4b883df275c111a9a84fd854939acc0c31b5"
                 - name: RELATED_IMAGE_ODH_MOD_ARCH_NOTEBOOKS_IMAGE
-                  value: "registry.redhat.io/rhoai/odh-mod-arch-notebooks-rhel9@sha256:abacfc50ceb683601af3f9a76d398ecdb8e61400e59461e8526f474dabde26cd"
+                  value: "registry.redhat.io/rhoai/odh-mod-arch-notebooks-rhel9@sha256:b675a5b85e747b254a38cda754dd5cb6dbfe0afdbf02d68f6eeca41fdf7187fa"
                 - name: RELATED_IMAGE_ODH_MUST_GATHER_IMAGE
                   value: "registry.redhat.io/rhoai/odh-must-gather-rhel9@sha256:9f2bd72c3fc820716bbb1e45e730c7a00dc5160f1ba0ece4dc421bf43389d851"
                 - name: RELATED_IMAGE_ODH_NOTEBOOK_CONTROLLER_IMAGE
@@ -1887,7 +1896,7 @@ spec:
                   value: "0.26.0+rhaiv.5"
                 - name: RELATED_IMAGE_RHAII_VLLM_OMNI_CUDA_FAST_2_IMAGE_UPSTREAM_VERSION
                   value: "0.26.0+rhaiv.5"
-                image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:8482f9af88ea1ead39f89d11c8c5b77dad7682ff78ff686f38b7f1076a4bf05e"
+                image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:36d4b69ba4aa0ca0d6c7461a2be73ad3f5fb5363bb0c7ac7e0f7887e8b01d8d6"
                 imagePullPolicy: Always
                 livenessProbe:
                   httpGet:
@@ -1939,7 +1948,7 @@ spec:
                 - -r
                 - /opt/manifests-template/.
                 - /opt/manifests/
-                image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:8482f9af88ea1ead39f89d11c8c5b77dad7682ff78ff686f38b7f1076a4bf05e"
+                image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:36d4b69ba4aa0ca0d6c7461a2be73ad3f5fb5363bb0c7ac7e0f7887e8b01d8d6"
                 imagePullPolicy: Always
                 name: copy-manifests
                 resources:
@@ -2276,8 +2285,8 @@ spec:
     type: MutatingAdmissionWebhook
     webhookPath: /mutate-prometheus-monitors
   relatedImages:
-  - name: odh-rhel9-operator-8482f9af88ea1ead39f89d11c8c5b77dad7682ff78ff686f38b7f1076a4bf05e-annotation
-    image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:8482f9af88ea1ead39f89d11c8c5b77dad7682ff78ff686f38b7f1076a4bf05e"
+  - name: odh-rhel9-operator-36d4b69ba4aa0ca0d6c7461a2be73ad3f5fb5363bb0c7ac7e0f7887e8b01d8d6-annotation
+    image: "registry.redhat.io/rhoai/odh-rhel9-operator@sha256:36d4b69ba4aa0ca0d6c7461a2be73ad3f5fb5363bb0c7ac7e0f7887e8b01d8d6"
   - name: odh_ai_gateway_controller_image
     image: "registry.redhat.io/rhoai/odh-ai-gateway-controller-rhel9@sha256:d897f252617fe19253354a58e4e25ab1545965523e97e03548d3e835e308edd7"
   - name: odh_ai_gateway_operator_image
@@ -2293,11 +2302,11 @@ spec:
   - name: odh_cli_image
     image: "registry.redhat.io/rhoai/odh-cli-rhel9@sha256:fc847686fa453c422412a3c83d90178e949ad7780d6768356a7a8921dbd92cbb"
   - name: odh_core_bff_image
-    image: "registry.redhat.io/rhoai/odh-core-bff-rhel9@sha256:8ef5394a0956b278dafb4af0706a22e0189a804d50a6355299b64691165dc3ed"
+    image: "registry.redhat.io/rhoai/odh-core-bff-rhel9@sha256:8a47244b2f36267ae34d9c1864107a2c14d7c81f58c26deeefdfaa965a859cc3"
   - name: odh_dashboard_image
-    image: "registry.redhat.io/rhoai/odh-dashboard-rhel9@sha256:bd1a7439807e64929f8d59fdf3aa0c37e8cebaa2df38ed5711d33260a652e736"
+    image: "registry.redhat.io/rhoai/odh-dashboard-rhel9@sha256:404ec36b2a824c2467c4a99b16b968b8e5636ef5cd16c1a8d02ad11e48b1eaeb"
   - name: odh_dashboard_operator_image
-    image: "registry.redhat.io/rhoai/odh-dashboard-operator-rhel9@sha256:00318f3ef05edaf9cd26bf79d9b55d7f70155afb7dd6ad662c42db1fcbc005a3"
+    image: "registry.redhat.io/rhoai/odh-dashboard-operator-rhel9@sha256:faf5adfe216db087e1513b0548e1a024f391eb64e521f4b76cfa1d77a1d64224"
   - name: odh_data_connect_hub_controller_image
     image: "registry.redhat.io/rhoai/odh-data-connect-hub-controller-rhel9@sha256:0cc233177276fb7e9213c4a0dcc26b47951a41e0271ba56629f4c923cbe044fb"
   - name: odh_data_connect_hub_flight_image
@@ -2427,9 +2436,9 @@ spec:
   - name: odh_mod_arch_autorag_image
     image: "registry.redhat.io/rhoai/odh-mod-arch-autorag-rhel9@sha256:8b9e9d7ddf385b591fb8ccaae637854117a9a8b7c34e8e186697f499663cf85d"
   - name: odh_mod_arch_data_connect_hub_image
-    image: "registry.redhat.io/rhoai/odh-mod-arch-data-connect-hub-rhel9@sha256:da99b8b1653311cfd9df1e91ab887e8ec9b1b5d95af813b7e271f565aa40a750"
+    image: "registry.redhat.io/rhoai/odh-mod-arch-data-connect-hub-rhel9@sha256:5097552a6303a51280873cc4e1fdfac18690d0d1af1ad8fa685f3cb513f4bb29"
   - name: odh_mod_arch_data_registry_image
-    image: "registry.redhat.io/rhoai/odh-mod-arch-data-registry-rhel9@sha256:d055bca6053695ef8a1a52c5e55b57c1224343e63d4722f87ebc42a02caffeda"
+    image: "registry.redhat.io/rhoai/odh-mod-arch-data-registry-rhel9@sha256:d32572d8f60ca7390a2f51c193d13cff36de2222b218335bb49d44f3c1ce5dc3"
   - name: odh_mod_arch_eval_hub_image
     image: "registry.redhat.io/rhoai/odh-mod-arch-eval-hub-rhel9@sha256:c46732a4dafb8193d0ee5f01aabd78497a94d8806f94b2d41824785b2ff1d68d"
   - name: odh_mod_arch_gen_ai_image
@@ -2441,7 +2450,7 @@ spec:
   - name: odh_mod_arch_model_registry_image
     image: "registry.redhat.io/rhoai/odh-mod-arch-model-registry-rhel9@sha256:491d8e6f520918d1118a57e9e4ea4b883df275c111a9a84fd854939acc0c31b5"
   - name: odh_mod_arch_notebooks_image
-    image: "registry.redhat.io/rhoai/odh-mod-arch-notebooks-rhel9@sha256:abacfc50ceb683601af3f9a76d398ecdb8e61400e59461e8526f474dabde26cd"
+    image: "registry.redhat.io/rhoai/odh-mod-arch-notebooks-rhel9@sha256:b675a5b85e747b254a38cda754dd5cb6dbfe0afdbf02d68f6eeca41fdf7187fa"
   - name: odh_must_gather_image
     image: "registry.redhat.io/rhoai/odh-must-gather-rhel9@sha256:9f2bd72c3fc820716bbb1e45e730c7a00dc5160f1ba0ece4dc421bf43389d851"
   - name: odh_notebook_controller_image
