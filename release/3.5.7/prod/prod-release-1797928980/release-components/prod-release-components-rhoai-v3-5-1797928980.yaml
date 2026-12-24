@@ -1,0 +1,48 @@
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Release
+metadata:
+  name: rhoai-v3-5-prod-1797928980
+  namespace: rhoai-tenant
+  labels:
+    konflux-release-data/rbc-release-commit: d62a38602f03afbe12ba0669dbff3426ec5cb010
+    konflux-release-data/artifact-type: components
+    konflux-release-data/environment: prod
+    appstudio.openshift.io/application: rhoai-v3-5
+spec:
+  gracePeriodDays: 30
+  releasePlan: rhoai-onprem-v3-5-components-prod
+  snapshot: rhoai-v3-5-1797606890
+  data:
+    version: 3.5.7
+    releaseNotes:
+      cves:
+        - key: 'CVE-2026-116077'  # https://redhat.atlassian.net/browse/RHAI-10504
+          component: 'odh-ai-gateway-payload-processing-v3-5'
+        - key: 'CVE-2026-126710'  # https://redhat.atlassian.net/browse/RHAI-23147
+          component: 'odh-maas-api-v3-5'
+        - key: 'CVE-2026-126710'  # https://redhat.atlassian.net/browse/RHAI-23148
+          component: 'odh-maas-controller-v3-5'
+        - key: 'CVE-2026-134857'  # https://redhat.atlassian.net/browse/RHAI-57874
+          component: 'odh-trustyai-service-operator-v3-5'
+        - key: 'CVE-2026-134857'  # https://redhat.atlassian.net/browse/RHAI-57876
+          component: 'odh-ta-lmes-driver-v3-5'
+      issues:
+        fixed:
+          - id: RHAI-23147
+            public: true
+            source: redhat.atlassian.net
+          - id: RHAI-57876
+            public: true
+            source: redhat.atlassian.net
+          - id: RHAI-57874
+            public: true
+            source: redhat.atlassian.net
+          - id: RHAI-23148
+            public: true
+            source: redhat.atlassian.net
+          - id: RHAI-10504
+            public: true
+            source: redhat.atlassian.net
+          - id: RHOAIENG-69541
+            public: true
+            source: redhat.atlassian.net
