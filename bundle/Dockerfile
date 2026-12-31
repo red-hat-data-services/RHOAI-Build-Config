@@ -258,6 +258,8 @@ ARG ODH_MOD_ARCH_AI_SAFETY_GIT_URL=
 ARG ODH_MOD_ARCH_AI_SAFETY_GIT_COMMIT=
 ARG ODH_EVAL_HUB_PROMPTFOO_GIT_URL=
 ARG ODH_EVAL_HUB_PROMPTFOO_GIT_COMMIT=
+ARG ODH_WORKBENCH_JUPYTER_UNIVERSAL_CUDA_PY312_GIT_URL=
+ARG ODH_WORKBENCH_JUPYTER_UNIVERSAL_CUDA_PY312_GIT_COMMIT=
 
 # Core bundle labels.
 LABEL operators.operatorframework.io.bundle.mediatype.v1=registry+v1
@@ -528,7 +530,9 @@ LABEL \
       odh-mod-arch-ai-safety.git.url="${ODH_MOD_ARCH_AI_SAFETY_GIT_URL}" \
       odh-mod-arch-ai-safety.git.commit="${ODH_MOD_ARCH_AI_SAFETY_GIT_COMMIT}" \
       odh-eval-hub-promptfoo.git.url="${ODH_EVAL_HUB_PROMPTFOO_GIT_URL}" \
-      odh-eval-hub-promptfoo.git.commit="${ODH_EVAL_HUB_PROMPTFOO_GIT_COMMIT}"
+      odh-eval-hub-promptfoo.git.commit="${ODH_EVAL_HUB_PROMPTFOO_GIT_COMMIT}" \
+      odh-workbench-jupyter-universal-cuda-py312.git.url="${ODH_WORKBENCH_JUPYTER_UNIVERSAL_CUDA_PY312_GIT_URL}" \
+      odh-workbench-jupyter-universal-cuda-py312.git.commit="${ODH_WORKBENCH_JUPYTER_UNIVERSAL_CUDA_PY312_GIT_COMMIT}"
 # Copy files to locations specified by labels.
 
 LABEL com.redhat.component="odh-operator-bundle" \
